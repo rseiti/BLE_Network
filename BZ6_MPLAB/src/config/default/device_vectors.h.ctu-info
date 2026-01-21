@@ -1,0 +1,5 @@
+{"summary": "MisraTypedefInfo", "data": [{"name": "H3DeviceVectors", "file": "../src/config/default/device_vectors.h", "line": 62, "column": 1, "used": false}, {"name": "pfn_handler_t", "file": "../src/config/default/device_vectors.h", "line": 59, "column": 1, "used": true}]}
+{"summary": "MisraMacro", "data": [{"name": "DEVICE_VECTORS_H", "used": true, "file": "../src/config/default/device_vectors.h", "line": 43, "column": 0}]}
+{"summary": "MisraExternalIdentifiers", "data": []}
+{"summary": "MisraInternalIdentifiers", "data": []}
+{"summary": "MisraLocalIdentifiers", "data": []}

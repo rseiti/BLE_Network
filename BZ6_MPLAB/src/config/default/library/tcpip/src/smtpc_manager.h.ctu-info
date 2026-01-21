@@ -1,0 +1,4 @@
+{"summary": "MisraMacro", "data": [{"name": "H_SMTPC_MANAGER_H_", "used": true, "file": "../src/config/default/library/tcpip/src/smtpc_manager.h", "line": 50, "column": 0}]}
+{"summary": "MisraExternalIdentifiers", "data": [{"name": "TCPIP_SMTPC_Initialize", "file": "../src/config/default/library/tcpip/src/smtpc_manager.h", "line": 55, "column": 13, "decl": true}, {"name": "TCPIP_SMTPC_Deinitialize", "file": "../src/config/default/library/tcpip/src/smtpc_manager.h", "line": 58, "column": 13, "decl": true}]}
+{"summary": "MisraInternalIdentifiers", "data": []}
+{"summary": "MisraLocalIdentifiers", "data": [{"name": "stackCtrl", "file": "../src/config/default/library/tcpip/src/smtpc_manager.h", "line": 58, "column": 75}, {"name": "initData", "file": "../src/config/default/library/tcpip/src/smtpc_manager.h", "line": 55, "column": 96}]}

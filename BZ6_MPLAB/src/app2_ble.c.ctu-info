@@ -1,0 +1,7 @@
+{"summary": "MisraTypedefInfo", "data": [{"name": "APP2_BLE_DATA", "file": "../src/app2_ble.h", "line": 91, "column": 3, "used": true}]}
+{"summary": "MisraTagName", "data": [{"name": "APP2_BLE_STATES", "used": true, "file": "../src/app2_ble.h", "line": 62, "column": 1}, {"name": "APP2_BLE_DATA", "used": true, "file": "../src/app2_ble.h", "line": 85, "column": 1}]}
+{"summary": "MisraMacro", "data": [{"name": "_APP2_BLE_H", "used": true, "file": "../src/app2_ble.h", "line": 22, "column": 0}]}
+{"summary": "MisraExternalIdentifiers", "data": [{"name": "app2_bleData", "file": "../src/app2_ble.c", "line": 53, "column": 15, "decl": false}, {"name": "APP2_BLE_Initialize", "file": "../src/app2_ble.c", "line": 89, "column": 6, "decl": false}, {"name": "APP2_BLE_Tasks", "file": "../src/app2_ble.c", "line": 110, "column": 6, "decl": false}]}
+{"summary": "MisraInternalIdentifiers", "data": []}
+{"summary": "MisraLocalIdentifiers", "data": [{"name": "state", "file": "../src/app2_ble.h", "line": 87, "column": 21}, {"name": "appInitialized", "file": "../src/app2_ble.c", "line": 119, "column": 18}]}
+{"summary": "MisraUsage", "data": [{"name": "app2_bleData", "file": "../src/app2_ble.c"}, {"name": "app2_bleData", "file": "../src/app2_ble.c"}, {"name": "app2_bleData", "file": "../src/app2_ble.c"}]}

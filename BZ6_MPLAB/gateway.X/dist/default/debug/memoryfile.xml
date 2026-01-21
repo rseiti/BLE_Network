@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <executable name="dist/default/debug/gateway.X.debug.elf">
+    <memory name="program">
+      <units>bytes</units>
+      <length>2096640</length>
+      <used>607351</used>
+      <free>1489289</free>
+    </memory>
+    <memory name="data">
+      <units>bytes</units>
+      <length>524288</length>
+      <used>222173</used>
+      <free>302115</free>
+    </memory>
+  </executable>
+</project>

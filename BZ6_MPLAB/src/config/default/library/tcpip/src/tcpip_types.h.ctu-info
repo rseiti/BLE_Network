@@ -1,0 +1,5 @@
+{"summary": "MisraTypedefInfo", "data": [{"name": "TCPIP_UINT8_VAL", "file": "../src/config/default/library/tcpip/src/tcpip_types.h", "line": 73, "column": 3, "used": false}, {"name": "TCPIP_UINT16_VAL", "file": "../src/config/default/library/tcpip/src/tcpip_types.h", "line": 103, "column": 3, "used": true}, {"name": "TCPIP_UINT32_VAL", "file": "../src/config/default/library/tcpip/src/tcpip_types.h", "line": 163, "column": 3, "used": false}, {"name": "TCPIP_UINT64_VAL", "file": "../src/config/default/library/tcpip/src/tcpip_types.h", "line": 250, "column": 3, "used": false}]}
+{"summary": "MisraMacro", "data": [{"name": "H_TCPIP_TYPES_H_", "used": true, "file": "../src/config/default/library/tcpip/src/tcpip_types.h", "line": 51, "column": 0}]}
+{"summary": "MisraExternalIdentifiers", "data": []}
+{"summary": "MisraInternalIdentifiers", "data": []}
+{"summary": "MisraLocalIdentifiers", "data": []}

@@ -1,0 +1,4 @@
+{"summary": "MisraMacro", "data": [{"name": "H_DNSS_MANAGER_H_", "used": true, "file": "../src/config/default/library/tcpip/src/dnss_manager.h", "line": 49, "column": 0}]}
+{"summary": "MisraExternalIdentifiers", "data": [{"name": "TCPIP_DNSS_Initialize", "file": "../src/config/default/library/tcpip/src/dnss_manager.h", "line": 55, "column": 13, "decl": true}, {"name": "TCPIP_DNSS_Deinitialize", "file": "../src/config/default/library/tcpip/src/dnss_manager.h", "line": 57, "column": 13, "decl": true}]}
+{"summary": "MisraInternalIdentifiers", "data": []}
+{"summary": "MisraLocalIdentifiers", "data": [{"name": "stackCtrl", "file": "../src/config/default/library/tcpip/src/dnss_manager.h", "line": 55, "column": 72}, {"name": "initData", "file": "../src/config/default/library/tcpip/src/dnss_manager.h", "line": 55, "column": 95}]}

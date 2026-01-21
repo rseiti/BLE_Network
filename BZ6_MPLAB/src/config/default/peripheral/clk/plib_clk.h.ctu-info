@@ -1,0 +1,4 @@
+{"summary": "MisraMacro", "data": [{"name": "PLIB_CLK_H", "used": true, "file": "../src/config/default/peripheral/clk/plib_clk.h", "line": 52, "column": 0}]}
+{"summary": "MisraExternalIdentifiers", "data": [{"name": "CLOCK_Initialize", "file": "../src/config/default/peripheral/clk/plib_clk.h", "line": 106, "column": 6, "decl": true}]}
+{"summary": "MisraInternalIdentifiers", "data": []}
+{"summary": "MisraLocalIdentifiers", "data": []}

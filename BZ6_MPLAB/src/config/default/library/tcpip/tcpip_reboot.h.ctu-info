@@ -1,0 +1,5 @@
+{"summary": "MisraTypedefInfo", "data": [{"name": "TCPIP_REBOOT_CONFIG", "file": "../src/config/default/library/tcpip/tcpip_reboot.h", "line": 83, "column": 2, "used": false}]}
+{"summary": "MisraMacro", "data": [{"name": "H_TCPIP_REBOOT_H_", "used": true, "file": "../src/config/default/library/tcpip/tcpip_reboot.h", "line": 53, "column": 0}]}
+{"summary": "MisraExternalIdentifiers", "data": [{"name": "TCPIP_REBOOT_Task", "file": "../src/config/default/library/tcpip/tcpip_reboot.h", "line": 115, "column": 7, "decl": true}]}
+{"summary": "MisraInternalIdentifiers", "data": []}
+{"summary": "MisraLocalIdentifiers", "data": []}

@@ -1,0 +1,4 @@
+{"summary": "MisraMacro", "data": [{"name": "H_WSC_MANAGER_H_", "used": true, "file": "../src/config/default/library/tcpip/src/wsc_manager.h", "line": 48, "column": 0}]}
+{"summary": "MisraExternalIdentifiers", "data": [{"name": "TCPIP_WSC_Initialize", "file": "../src/config/default/library/tcpip/src/wsc_manager.h", "line": 77, "column": 7, "decl": true}, {"name": "TCPIP_WSC_Deinitialize", "file": "../src/config/default/library/tcpip/src/wsc_manager.h", "line": 103, "column": 7, "decl": true}]}
+{"summary": "MisraInternalIdentifiers", "data": []}
+{"summary": "MisraLocalIdentifiers", "data": [{"name": "stackCtrl", "file": "../src/config/default/library/tcpip/src/wsc_manager.h", "line": 103, "column": 67}, {"name": "initData", "file": "../src/config/default/library/tcpip/src/wsc_manager.h", "line": 77, "column": 88}]}

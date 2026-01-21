@@ -1,0 +1,5 @@
+{"summary": "MisraTypedefInfo", "data": [{"name": "TCPIP_COMMAND_MODULE_CONFIG", "file": "../src/config/default/library/tcpip/tcpip_commands.h", "line": 71, "column": 2, "used": false}]}
+{"summary": "MisraMacro", "data": [{"name": "H_TCPIP_COMMANDS_H_", "used": true, "file": "../src/config/default/library/tcpip/tcpip_commands.h", "line": 52, "column": 0}]}
+{"summary": "MisraExternalIdentifiers", "data": [{"name": "TCPIP_COMMAND_Task", "file": "../src/config/default/library/tcpip/tcpip_commands.h", "line": 97, "column": 7, "decl": true}]}
+{"summary": "MisraInternalIdentifiers", "data": []}
+{"summary": "MisraLocalIdentifiers", "data": []}

@@ -1,0 +1,5 @@
+{"summary": "MisraTypedefInfo", "data": [{"name": "TCPIP_MAC_OBJECT", "file": "../src/config/default/library/tcpip/tcpip_mac_object.h", "line": 70, "column": 1, "used": true}, {"name": "TCPIP_MAC_DCPT", "file": "../src/config/default/library/tcpip/tcpip_mac_object.h", "line": 107, "column": 2, "used": false}]}
+{"summary": "MisraMacro", "data": [{"name": "H_TCPIP_MAC_OBJECT_H_", "used": true, "file": "../src/config/default/library/tcpip/tcpip_mac_object.h", "line": 50, "column": 0}]}
+{"summary": "MisraExternalIdentifiers", "data": []}
+{"summary": "MisraInternalIdentifiers", "data": []}
+{"summary": "MisraLocalIdentifiers", "data": []}

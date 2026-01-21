@@ -1,0 +1,5 @@
+{"summary": "MisraTypedefInfo", "data": [{"name": "SYS_DEBUG_INSTANCE", "file": "../src/config/default/system/debug/src/sys_debug_local.h", "line": 85, "column": 3, "used": false}]}
+{"summary": "MisraMacro", "data": [{"name": "SYS_DEBUG_LOCAL_H", "used": true, "file": "../src/config/default/system/debug/src/sys_debug_local.h", "line": 43, "column": 0}]}
+{"summary": "MisraExternalIdentifiers", "data": []}
+{"summary": "MisraInternalIdentifiers", "data": []}
+{"summary": "MisraLocalIdentifiers", "data": []}

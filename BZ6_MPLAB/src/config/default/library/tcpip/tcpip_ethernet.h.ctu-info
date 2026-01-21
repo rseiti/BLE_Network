@@ -1,0 +1,4 @@
+{"summary": "MisraMacro", "data": [{"name": "H_TCPIP_ETHERNET_H_", "used": true, "file": "../src/config/default/library/tcpip/tcpip_ethernet.h", "line": 52, "column": 0}]}
+{"summary": "MisraExternalIdentifiers", "data": []}
+{"summary": "MisraInternalIdentifiers", "data": []}
+{"summary": "MisraLocalIdentifiers", "data": []}

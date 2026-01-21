@@ -1,0 +1,4 @@
+{"summary": "MisraMacro", "data": [{"name": "H_TCPIP_COMMANDS_MANAGER_H_", "used": true, "file": "../src/config/default/library/tcpip/src/tcpip_commands_manager.h", "line": 51, "column": 0}]}
+{"summary": "MisraExternalIdentifiers", "data": [{"name": "TCPIP_Commands_Initialize", "file": "../src/config/default/library/tcpip/src/tcpip_commands_manager.h", "line": 54, "column": 9, "decl": true}, {"name": "TCPIP_Commands_Deinitialize", "file": "../src/config/default/library/tcpip/src/tcpip_commands_manager.h", "line": 57, "column": 9, "decl": true}]}
+{"summary": "MisraInternalIdentifiers", "data": []}
+{"summary": "MisraLocalIdentifiers", "data": [{"name": "stackCtrl", "file": "../src/config/default/library/tcpip/src/tcpip_commands_manager.h", "line": 57, "column": 74}, {"name": "initData", "file": "../src/config/default/library/tcpip/src/tcpip_commands_manager.h", "line": 54, "column": 95}]}

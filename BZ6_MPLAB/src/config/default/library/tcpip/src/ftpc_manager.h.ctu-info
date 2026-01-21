@@ -1,0 +1,4 @@
+{"summary": "MisraMacro", "data": [{"name": "H_FTPC_MANAGER_H_", "used": true, "file": "../src/config/default/library/tcpip/src/ftpc_manager.h", "line": 42, "column": 0}]}
+{"summary": "MisraExternalIdentifiers", "data": [{"name": "TCPIP_FTPC_Initialize", "file": "../src/config/default/library/tcpip/src/ftpc_manager.h", "line": 47, "column": 13, "decl": true}, {"name": "TCPIP_FTPC_Deinitialize", "file": "../src/config/default/library/tcpip/src/ftpc_manager.h", "line": 49, "column": 13, "decl": true}]}
+{"summary": "MisraInternalIdentifiers", "data": []}
+{"summary": "MisraLocalIdentifiers", "data": [{"name": "stackCtrl", "file": "../src/config/default/library/tcpip/src/ftpc_manager.h", "line": 47, "column": 72}, {"name": "initData", "file": "../src/config/default/library/tcpip/src/ftpc_manager.h", "line": 47, "column": 95}]}

@@ -1,0 +1,4 @@
+{"summary": "MisraMacro", "data": [{"name": "H_ICMP_MANAGER_H_", "used": true, "file": "../src/config/default/library/tcpip/src/icmp_manager.h", "line": 48, "column": 0}]}
+{"summary": "MisraExternalIdentifiers", "data": [{"name": "TCPIP_ICMP_Initialize", "file": "../src/config/default/library/tcpip/src/icmp_manager.h", "line": 52, "column": 6, "decl": true}, {"name": "TCPIP_ICMP_Deinitialize", "file": "../src/config/default/library/tcpip/src/icmp_manager.h", "line": 53, "column": 6, "decl": true}]}
+{"summary": "MisraInternalIdentifiers", "data": []}
+{"summary": "MisraLocalIdentifiers", "data": [{"name": "stackCtrl", "file": "../src/config/default/library/tcpip/src/icmp_manager.h", "line": 53, "column": 67}, {"name": "initData", "file": "../src/config/default/library/tcpip/src/icmp_manager.h", "line": 52, "column": 88}]}

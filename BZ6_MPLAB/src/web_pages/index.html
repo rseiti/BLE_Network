@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Status do sistema</h2>
+<div id="temp">--</div>
+
+<button onclick="liga()">Ligar LED</button>
+<button onclick="desliga()">Desligar LED</button>
+
+<script>
+let ws;
+
+function conectar(){
+
+	ws = new WebSocket("ws://192.168.5.205:8000");
+
+	ws.onopen = () => {
+	  console.log("Conectado ao dispositivo");
+	  
+	  setInterval(() => {
+      if (ws.readyState === WebSocket.OPEN) {
+        ws.send("KA");   // keep-alive
+      }
+    }, 10000); // a cada 10s
+  };
+
+	ws.onmessage = (event) => {
+	  if(event.data.startsWith("TEMP=")) {
+		document.getElementById("temp").innerHTML = event.data;
+	  }
+	};
+
+	function liga() {
+	  ws.send("LED=ON");
+	}
+
+	function desliga() {
+	  ws.send("LED=OFF");
+	}
+}
+
+conectar();
+</script>
+
+</body>
+</html>

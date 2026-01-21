@@ -1,0 +1,4 @@
+{"summary": "MisraMacro", "data": [{"name": "H_TELNET__MANAGER_H_", "used": true, "file": "../src/config/default/library/tcpip/src/telnet_manager.h", "line": 49, "column": 0}]}
+{"summary": "MisraExternalIdentifiers", "data": [{"name": "TCPIP_TELNET_Initialize", "file": "../src/config/default/library/tcpip/src/telnet_manager.h", "line": 55, "column": 13, "decl": true}, {"name": "TCPIP_TELNET_Deinitialize", "file": "../src/config/default/library/tcpip/src/telnet_manager.h", "line": 57, "column": 13, "decl": true}]}
+{"summary": "MisraInternalIdentifiers", "data": []}
+{"summary": "MisraLocalIdentifiers", "data": [{"name": "stackCtrl", "file": "../src/config/default/library/tcpip/src/telnet_manager.h", "line": 57, "column": 76}, {"name": "initData", "file": "../src/config/default/library/tcpip/src/telnet_manager.h", "line": 55, "column": 97}]}

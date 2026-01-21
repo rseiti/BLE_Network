@@ -1,0 +1,4 @@
+{"summary": "MisraMacro", "data": [{"name": "H_KSZ8061_H_", "used": true, "file": "../src/config/default/driver/ethphy/drv_extphy_ksz8061.h", "line": 45, "column": 0}]}
+{"summary": "MisraExternalIdentifiers", "data": [{"name": "DRV_ETHPHY_OBJECT_KSZ8061", "file": "../src/config/default/driver/ethphy/drv_extphy_ksz8061.h", "line": 48, "column": 33, "decl": true}]}
+{"summary": "MisraInternalIdentifiers", "data": []}
+{"summary": "MisraLocalIdentifiers", "data": []}

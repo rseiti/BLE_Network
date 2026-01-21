@@ -1,0 +1,3 @@
+{"summary": "MisraExternalIdentifiers", "data": [{"name": "DRV_MEMORY_RegisterWithSysFs", "file": "../src/config/default/driver/memory/src/drv_memory_file_system.c", "line": 83, "column": 6, "decl": false}]}
+{"summary": "MisraInternalIdentifiers", "data": [{"name": "memoryMediaFunctions", "file": "../src/config/default/driver/memory/src/drv_memory_file_system.c", "line": 60, "column": 37, "inlinefunc": false}]}
+{"summary": "MisraLocalIdentifiers", "data": [{"name": "drvIndex", "file": "../src/config/default/driver/memory/src/drv_memory_file_system.c", "line": 83, "column": 59}, {"name": "mediaType", "file": "../src/config/default/driver/memory/src/drv_memory_file_system.c", "line": 83, "column": 77}]}

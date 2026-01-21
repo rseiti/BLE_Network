@@ -1,0 +1,5 @@
+{"summary": "MisraTypedefInfo", "data": [{"name": "APP_LED_DATA", "file": "../src/app_led.h", "line": 91, "column": 3, "used": false}]}
+{"summary": "MisraMacro", "data": [{"name": "_APP_LED_H", "used": true, "file": "../src/app_led.h", "line": 22, "column": 0}]}
+{"summary": "MisraExternalIdentifiers", "data": [{"name": "APP_LED_Initialize", "file": "../src/app_led.h", "line": 138, "column": 6, "decl": true}, {"name": "APP_LED_Tasks", "file": "../src/app_led.h", "line": 171, "column": 6, "decl": true}]}
+{"summary": "MisraInternalIdentifiers", "data": []}
+{"summary": "MisraLocalIdentifiers", "data": []}

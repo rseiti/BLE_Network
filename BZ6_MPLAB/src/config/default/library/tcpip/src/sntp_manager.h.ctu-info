@@ -1,0 +1,4 @@
+{"summary": "MisraMacro", "data": [{"name": "H_SNTP_MANAGER_H_", "used": true, "file": "../src/config/default/library/tcpip/src/sntp_manager.h", "line": 48, "column": 0}]}
+{"summary": "MisraExternalIdentifiers", "data": [{"name": "TCPIP_SNTP_Initialize", "file": "../src/config/default/library/tcpip/src/sntp_manager.h", "line": 73, "column": 13, "decl": true}, {"name": "TCPIP_SNTP_Deinitialize", "file": "../src/config/default/library/tcpip/src/sntp_manager.h", "line": 97, "column": 13, "decl": true}]}
+{"summary": "MisraInternalIdentifiers", "data": []}
+{"summary": "MisraLocalIdentifiers", "data": [{"name": "stackCtrl", "file": "../src/config/default/library/tcpip/src/sntp_manager.h", "line": 97, "column": 74}, {"name": "initData", "file": "../src/config/default/library/tcpip/src/sntp_manager.h", "line": 73, "column": 95}]}

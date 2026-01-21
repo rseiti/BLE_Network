@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <executable name="dist/default/production/gateway.X.production.elf">
+    <memory name="program">
+      <units>bytes</units>
+      <length>2096640</length>
+      <used>607337</used>
+      <free>1489303</free>
+    </memory>
+    <memory name="data">
+      <units>bytes</units>
+      <length>524288</length>
+      <used>222173</used>
+      <free>302115</free>
+    </memory>
+  </executable>
+</project>
