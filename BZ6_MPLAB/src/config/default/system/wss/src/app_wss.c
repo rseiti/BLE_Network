@@ -47,6 +47,7 @@ SUBSTITUTE GOODS, TECHNOLOGY, SERVICES, OR ANY CLAIMS BY THIRD PARTIES
 #include "app_led.h"
 
 extern SENSOR_DATA local_sensor;
+extern SENSOR_DATA remote_sensor[10];
 
 APP_WSS_CONNECTION app_wss_data;
 char wss_msg[400], sensor_data[60]; 
@@ -198,7 +199,10 @@ void APP_WSS_Task(void)
                     sprintf (sensor_data,SENSOR_DATA_TEMPLATE,1,local_sensor.temperature,local_sensor.battery,local_sensor.buttons,0,local_sensor.led*255,0,"PIC32CX-BZ6");
                     strcat((char *) wss_msg, sensor_data);
                     strcat((char *) wss_msg,",");
-                    sprintf (sensor_data,SENSOR_DATA_TEMPLATE,2,300,3200,0,0,0,0,"WBZ350");
+                    sprintf (sensor_data,SENSOR_DATA_TEMPLATE,2,remote_sensor[0].temperature,remote_sensor[0].battery,remote_sensor[0].buttons,0,0,0,remote_sensor[0].name);
+                    strcat((char *) wss_msg, sensor_data);
+                    strcat((char *) wss_msg,",");
+                    sprintf (sensor_data,SENSOR_DATA_TEMPLATE,3,remote_sensor[1].temperature,remote_sensor[1].battery,remote_sensor[1].buttons,0,0,0,remote_sensor[1].name);
                     strcat((char *) wss_msg, sensor_data);
                     strcat((char *) wss_msg, SENSOR_DATA_END);
                     SYS_CONSOLE_PRINT ("Data: %s\n\r",wss_msg);

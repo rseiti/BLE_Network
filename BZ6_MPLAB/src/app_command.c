@@ -22,7 +22,7 @@
 #include "app.h"
 #include "app_ble_handler.h"
 
-extern SCAN_DATA_DEF scan_data[MAX_CONNECTED_DEVICES];
+extern CONNECTION_DATA_DEF scan_data[MAX_PERIPHERAL_DEVICES];
 extern uint8_t scan_completed;
 extern uint8_t scan_index;
 
@@ -88,20 +88,7 @@ static void _BLE_Start_Scan(SYS_CMD_DEVICE_NODE* pCmdIO,
 static void _BLE_List_Scan(SYS_CMD_DEVICE_NODE* pCmdIO,
                              int argc, char** argv)
 {
-    if (scan_completed)
-    {
-         SYS_CONSOLE_PRINT("Scanning List\r\n");
-         SYS_CONSOLE_PRINT(" Index        MAC      RSSI   Name\n\r");
-         for (int i = 0 ; i<scan_index;i++)
-         {
-             SYS_CONSOLE_PRINT(" %2d   %02X%02X%02X%02X%02X%02X   %d  ",i, scan_data[i].MAC.addr[5], scan_data[i].MAC.addr[4],   \
-                                                                             scan_data[i].MAC.addr[3], scan_data[i].MAC.addr[2],   \
-                                                                             scan_data[i].MAC.addr[1], scan_data[i].MAC.addr[0], scan_data[i].rssi );  
-             SYS_CONSOLE_PRINT("%s\n\r",scan_data[i].dev_name);
-         }
-    }
-    else
-         SYS_CONSOLE_PRINT("Scanning Process...\r\n");
+    APP_Ble_Scan_List ();
 }
 
 static void _BLE_Connect_Device(SYS_CMD_DEVICE_NODE* pCmdIO,
@@ -127,16 +114,26 @@ static void _BLE_Send_message(SYS_CMD_DEVICE_NODE* pCmdIO,
      APP_Ble_Send_Message(dev);
 }
 
+static void _BLE_Send_Remote_Command (SYS_CMD_DEVICE_NODE* pCmdIO,
+                             int argc, char** argv)
+{
+    uint8_t index = atoi(argv[1]);
+    uint8_t command = atoi(argv[2]);
+    uint8_t remote_index = atoi(argv[3]);
+    SYS_CONSOLE_PRINT("Send Command to Device\r\n");
+    APP_Ble_Send_Remote_Command (index,command,remote_index);
+}
 
 static const SYS_CMD_DESCRIPTOR appCmdTbl[] =
 {
     { "led_on",  _LED_On_Command,  ": Liga um LED -> led_on <n>"  },
     { "led_off", _LED_Off_Command, ": Desliga um LED -> led_off <n>" },
     { "ble_scan", _BLE_Start_Scan, ": Start BLE Scan <n>" },
-    { "ble_list_scan", _BLE_List_Scan, ": Tabela de dispositivos scaneados <n>" },
+    { "ble_scan_list", _BLE_List_Scan, ": Tabela de dispositivos scaneados <n>" },
     { "ble_connect", _BLE_Connect_Device, ": Conecta dispositivo da Lista de scan <n>" },
     { "ble_list", _BLE_List_Devices, ": Tabela de dispositivos conectados <n>" },
-    { "ble_send", _BLE_Send_message, ": Envia mensagem para dispositivo <n>" }
+    { "ble_send", _BLE_Send_message, ": Envia mensagem para dispositivo <n>" },
+    { "ble_command", _BLE_Send_Remote_Command, ": Envia Comandos para dispositivo <n> <c> - n-index; c-comando" }
 };
 
 void APP_Commands_Register(void)

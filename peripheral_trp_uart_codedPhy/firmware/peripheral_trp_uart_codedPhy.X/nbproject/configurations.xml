@@ -368,6 +368,7 @@
         <itemPath>peripheral_trp_uart_codedPhy_default/mcc-config.mc4</itemPath>
       </logicalFolder>
       <itemPath>Makefile</itemPath>
+      <itemPath>peripheral_trp_uart_codedPhy.mc3</itemPath>
     </logicalFolder>
     <logicalFolder name="LibraryFiles"
                    displayName="LibraryFiles"
@@ -515,6 +516,16 @@
         <pack name="CMSIS" vendor="ARM" version="6.2.0"/>
       </packs>
       <ScriptingSettings>
+        <ScriptingSetting key="configuration.header.flash_type" value="eflash"/>
+        <ScriptingSetting key="configuration.header.auth" value="None"/>
+        <ScriptingSetting key="configuration.header.ss_key_name" value="test1ecdsap256"/>
+        <ScriptingSetting key="configuration.header.key_file" value=""/>
+        <ScriptingSetting key="configuration.header.ecdsa_mthd" value="Local Key"/>
+        <ScriptingSetting key="configuration.header.ss_key_version" value="0"/>
+        <ScriptingSetting key="configuration.header.fw_rev" value="1.0"/>
+        <ScriptingSetting key="configuration.header.ss_role"
+                          value="securesign-test1-dev"/>
+        <ScriptingSetting key="configuration.header.sequence" value="0xFFFFFFFE"/>
       </ScriptingSettings>
       <compileType>
         <linkerTool>
@@ -547,6 +558,7 @@
       <C32>
         <property key="additional-warnings" value="true"/>
         <property key="addresss-attribute-use" value="false"/>
+        <property key="appendMe" value=""/>
         <property key="cast-align" value="false"/>
         <property key="code-model" value="default"/>
         <property key="const-model" value="default"/>
@@ -566,7 +578,7 @@
         <property key="generate-micro-compressed-code" value="false"/>
         <property key="isolate-each-function" value="true"/>
         <property key="keep-inline" value="false"/>
-        <property key="make-warnings-into-errors" value="false"/>
+        <property key="make-warnings-into-errors" value="true"/>
         <property key="oXC16gcc-errata" value=""/>
         <property key="oXC16gcc-large-aggregate" value="false"/>
         <property key="oXC16gcc-mpa-lvl" value=""/>
@@ -625,6 +637,7 @@
         <property key="additional-options-use-response-files" value="false"/>
         <property key="additional-options-write-sla" value="false"/>
         <property key="allocate-dinit" value="false"/>
+        <property key="appendMe" value=""/>
         <property key="code-dinit" value="false"/>
         <property key="ebase-addr" value=""/>
         <property key="enable-check-sections" value="false"/>
@@ -643,7 +656,7 @@
         <property key="generate-16-bit-code" value="false"/>
         <property key="generate-cross-reference-file" value="false"/>
         <property key="generate-micro-compressed-code" value="false"/>
-        <property key="heap-size" value="512"/>
+        <property key="heap-size" value="0"/>
         <property key="input-libraries" value=""/>
         <property key="kseg-length" value=""/>
         <property key="kseg-origin" value=""/>
@@ -670,6 +683,7 @@
       <C32CPP>
         <property key="additional-warnings" value="false"/>
         <property key="addresss-attribute-use" value="false"/>
+        <property key="appendMe" value=""/>
         <property key="check-new" value="false"/>
         <property key="eh-specs" value="true"/>
         <property key="enable-app-io" value="false"/>
@@ -809,6 +823,8 @@
                   value="${memories.instruction.ram.ranges}"/>
         <property key="memories.programmemory" value="true"/>
         <property key="memories.programmemory.ranges" value="1000000-20017fff"/>
+        <property key="programmerToGoFilePath"
+                  value="C:/Microchip/BLE_Network/peripheral_trp_uart_codedPhy/firmware/peripheral_trp_uart_codedPhy.X/debug/default/peripheral_trp_uart_codedPhy_ptg"/>
         <property key="programoptions.donoteraseauxmem" value="false"/>
         <property key="programoptions.eraseb4program" value="true"/>
         <property key="programoptions.pgmentry.voltage" value="low"/>

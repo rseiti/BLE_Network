@@ -56,7 +56,7 @@
 // Section: Global Variables
 // *****************************************************************************
 // *****************************************************************************
-SCAN_DATA_DEF scan_data[MAX_CONNECTED_DEVICES];
+CONNECTION_DATA_DEF scan_data[MAX_PERIPHERAL_DEVICES];
 extern uint8_t no_of_links;
 uint8_t scan_index = 0;
 uint8_t scan_completed;
@@ -126,7 +126,7 @@ void APP_BleGapEvtHandler(BLE_GAP_Event_T *p_event)
 
             SYS_CONSOLE_PRINT("\r\nConnected:\r\n");
             //conn_hdl = p_event->eventField.evtConnect.connHandle;
-            for (int i  = 0; i<= MAX_CONNECTED_DEVICES;i++)
+            for (int i  = 0; i<= MAX_PERIPHERAL_DEVICES;i++)
             {
                  if (memcmp (scan_data[i].MAC.addr, p_event->eventField.evtConnect.remoteAddr.addr,GAP_MAX_BD_ADDRESS_LEN)==0)
                  {
@@ -166,7 +166,7 @@ void APP_BleGapEvtHandler(BLE_GAP_Event_T *p_event)
             SYS_CONSOLE_PRINT("\r\n\r\nDisconnected!\r\n");  
             uint16_t rmv_conn_hdl = p_event->eventField.evtDisconnect.connHandle;
             uint8_t i = 0;
-            for (int i  = 0; i<= MAX_CONNECTED_DEVICES;i++)
+            for (int i  = 0; i<= MAX_PERIPHERAL_DEVICES;i++)
             {
                  if (scan_data[i].conn_hdl == p_event->eventField.evtDisconnect.connHandle)
                  {
@@ -275,7 +275,7 @@ void APP_BleGapEvtHandler(BLE_GAP_Event_T *p_event)
 
             //SYS_CONSOLE_PRINT_extEVENT(p_event->eventField.evtExtAdvReport.eventType);
             BLE_GAP_ExtScanningEnable_T extScan;
-            extScan.duration = 0x2710; //100seconds scan
+            extScan.duration = 0x3B8; //0x2710; //100seconds scan
             extScan.enable = true; //disable scanning
             extScan.filterDuplicates = BLE_GAP_SCAN_FD_ENABLE;
             extScan.period = 0x0000;

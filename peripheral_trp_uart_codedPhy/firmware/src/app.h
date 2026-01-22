@@ -59,6 +59,7 @@
 #include "configuration.h"
 #include "osal/osal_freertos_extend.h"
 #include "bt_sys_log.h"
+#include "ble_gap.h"
 // DOM-IGNORE-BEGIN
 #ifdef __cplusplus  // Provide C++ Compatibility
 
@@ -72,7 +73,15 @@ extern "C" {
 // Section: Type Definitions
 // *****************************************************************************
 // *****************************************************************************
-
+#define MAX_CONNECTED_DEVICES 10
+    
+typedef struct{
+        uint8_t         status;
+        BLE_GAP_Addr_T  MAC;
+        char            dev_name[12];
+        int8_t          rssi;
+        uint16_t        conn_hdl;
+}SCAN_DATA_DEF;
 // *****************************************************************************
 /* Application states
 
@@ -83,6 +92,25 @@ extern "C" {
     This enumeration defines the valid application states.  These states
     determine the behavior of the application at various times.
 */
+typedef enum
+{
+    /* Application's state machine's initial state. */
+    BLE_COMMAND_MESSAGE=0,
+    BLE_DATA_MESSAGE,
+    /* TODO: Define states used by the application state machine. */
+} MESSAGE_TYPE;
+
+typedef enum
+{
+    /* Application's state machine's initial state. */
+    BLE_REMOTE_COMMAND_SCAN=0,
+    BLE_REMOTE_COMMAND_GET_SCAN_LIST,
+    BLE_REMOTE_COMMAND_CONNECT,
+    BLE_REMOTE_COMMAND_LIST,
+    BLE_REMOTE_COMMAND_MESSAGE,        
+    /* TODO: Define states used by the application state machine. */
+} COMMAND_TYPE;
+
 
 typedef enum
 {
@@ -218,6 +246,10 @@ void APP_Ble_Start_Scan(void);
 void APP_Ble_Connect_device (uint8_t index);
 void APP_Ble_Connected_List (void);
 void APP_Ble_Send_Message (uint8_t index);
+void APP_Ble_Send_Remote_Command (uint8_t index, uint8_t command,uint8_t remote_index);
+void APP_Ble_Scan_List (void);
+
+void APP_Remote_Command_Receive(uint8_t command, uint8_t index);
 
 
 //DOM-IGNORE-BEGIN

@@ -134,7 +134,10 @@ build/default/debug/_ext/1360937237/app.o: ../src/app.c ../src/app.h \
  ../src/third_party/rtos/FreeRTOS/Source/include/semphr.h \
  ../src/third_party/rtos/FreeRTOS/Source/include/queue.h \
  ../src/third_party/rtos/FreeRTOS/Source/include/task.h \
- ../src/config/default/device.h ../src/config/default/definitions.h \
+ ../src/config/default/device.h \
+ ../src/config/default/ble/lib/include/ble_gap.h \
+ ../src/config/default/ble/lib/include/gap_defs.h \
+ ../src/config/default/definitions.h \
  ../src/config/default/crypto/crypto.h \
  ../src/config/default/driver/memory/drv_memory.h \
  ../src/config/default/driver/memory/drv_memory_definitions.h \
@@ -251,8 +254,6 @@ build/default/debug/_ext/1360937237/app.o: ../src/app.c ../src/app.h \
  ../src/app_led.h ../src/app_ble/app_ble.h \
  ../src/config/default/ble/lib/include/stack_mgr.h \
  ../src/config/default/ble/lib/include/mba_error_defs.h \
- ../src/config/default/ble/lib/include/gap_defs.h \
- ../src/config/default/ble/lib/include/ble_gap.h \
  ../src/config/default/ble/lib/include/gap_defs.h \
  ../src/config/default/ble/lib/include/ble_l2cap.h \
  ../src/config/default/ble/lib/include/ble_smp.h \
@@ -404,6 +405,8 @@ build/default/debug/_ext/1360937237/app.o: ../src/app.c ../src/app.h \
 ../src/third_party/rtos/FreeRTOS/Source/include/queue.h:
 ../src/third_party/rtos/FreeRTOS/Source/include/task.h:
 ../src/config/default/device.h:
+../src/config/default/ble/lib/include/ble_gap.h:
+../src/config/default/ble/lib/include/gap_defs.h:
 ../src/config/default/definitions.h:
 ../src/config/default/crypto/crypto.h:
 ../src/config/default/driver/memory/drv_memory.h:
@@ -525,8 +528,6 @@ build/default/debug/_ext/1360937237/app.o: ../src/app.c ../src/app.h \
 ../src/app_ble/app_ble.h:
 ../src/config/default/ble/lib/include/stack_mgr.h:
 ../src/config/default/ble/lib/include/mba_error_defs.h:
-../src/config/default/ble/lib/include/gap_defs.h:
-../src/config/default/ble/lib/include/ble_gap.h:
 ../src/config/default/ble/lib/include/gap_defs.h:
 ../src/config/default/ble/lib/include/ble_l2cap.h:
 ../src/config/default/ble/lib/include/ble_smp.h:

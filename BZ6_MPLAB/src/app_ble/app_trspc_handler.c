@@ -48,12 +48,13 @@
 #include "ble_trspc/ble_trspc.h"
 #include "definitions.h"
 #include "osal/osal_freertos_extend.h"
+#include "app.h"
 // *****************************************************************************
 // *****************************************************************************
 // Section: Global Variables
 // *****************************************************************************
 // *****************************************************************************
-
+extern SENSOR_DATA remote_sensor[10];
 
 // *****************************************************************************
 // *****************************************************************************
@@ -84,22 +85,57 @@ void APP_TrspcEvtHandler(BLE_TRSPC_Event_T *p_event)
             uint8_t *data;
             // Retrieve received data length
             BLE_TRSPC_GetDataLength(p_event->eventField.onReceiveData.connHandle, &data_len);
-            while (data_len) {
+            //while (data_len) {
                 // Allocate memory according to data length
                 data = OSAL_Malloc(data_len);
                 if (data == NULL)
                     break;
                 // Retrieve received data
                 BLE_TRSPC_GetData(p_event->eventField.onReceiveData.connHandle, data);
-                // Output received data to UART
-                SERCOM0_USART_Write(data, data_len);
+
                 // Free memory
                 OSAL_Free(data);
+                
+                switch (data[0])
+                {
+                    case BLE_COMMAND_MESSAGE:
+                        SYS_CONSOLE_PRINT ("REMOTE COMMAND IS NOT ALLOWED\n\r");
+                        break;
+                        
+                    case BLE_DATA_MESSAGE:
+                        SYS_CONSOLE_PRINT("Message: %s\n\r", data);
+                        break;
+                    
+                    case BLE_SENSOR_DATA:
+                        SYS_CONSOLE_PRINT("Sensor: ");
+                        SENSOR_DATA *remote_data;
+                        remote_data = data;
+                        SYS_CONSOLE_PRINT("Source: %02X%02X\n\r",remote_data->MAC[0],remote_data->MAC[1]);
+                        uint8_t index;
+                        if (remote_data->MAC[0]==0x22)
+                        {
+                            index = 0;
+                        }
+                        if (remote_data->MAC[0]==0x33)
+                            index = 1;
+                            //memcpy(&remote_sensor[0],remote_data,sizeof(remote_data));
+                        remote_sensor[index].MAC[0] = remote_data->MAC[0];
+                        remote_sensor[index].temperature = remote_data->temperature;
+                        remote_sensor[index].battery = remote_data->battery;   
+                        //remote_sensor[index].name = remote_data->name;
+                        
+//                        for (int i = 1; i<=data_len;i++)
+//                        {
+//                            SYS_CONSOLE_PRINT("%02X ",data[i]);
+//                        }
+//                        SYS_CONSOLE_PRINT("\n\r");
+                        break;
 
+                }
                 //check again
-                data_len = 0;
-                BLE_TRSPC_GetDataLength(p_event->eventField.onReceiveData.connHandle, &data_len);
-            }            
+            //    data_len = 0;
+            //    BLE_TRSPC_GetDataLength(p_event->eventField.onReceiveData.connHandle, &data_len);
+            //}            
         }            
         break;
 

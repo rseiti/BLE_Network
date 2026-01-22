@@ -157,6 +157,8 @@ build/default/production/_ext/1171490990/tasks.o: \
  ../src/config/default/system/debug/sys_debug.h ../src/app.h \
  ../src/config/default/osal/osal_freertos_extend.h \
  ../src/config/default/ble/lib/include/bt_sys_log.h \
+ ../src/config/default/ble/lib/include/ble_gap.h \
+ ../src/config/default/ble/lib/include/gap_defs.h \
  ../src/config/default/sys_tasks.h
 ../src/config/default/configuration.h:
 ../src/config/default/user.h:
@@ -319,4 +321,6 @@ build/default/production/_ext/1171490990/tasks.o: \
 ../src/app.h:
 ../src/config/default/osal/osal_freertos_extend.h:
 ../src/config/default/ble/lib/include/bt_sys_log.h:
+../src/config/default/ble/lib/include/ble_gap.h:
+../src/config/default/ble/lib/include/gap_defs.h:
 ../src/config/default/sys_tasks.h:

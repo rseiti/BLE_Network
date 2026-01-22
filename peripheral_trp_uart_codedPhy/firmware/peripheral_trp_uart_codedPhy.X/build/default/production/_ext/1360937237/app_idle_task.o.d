@@ -153,7 +153,9 @@ build/default/production/_ext/1360937237/app_idle_task.o: \
  ../src/config/default/osal/osal_freertos.h \
  ../src/config/default/system/debug/sys_debug.h ../src/app.h \
  ../src/config/default/osal/osal_freertos_extend.h \
- ../src/config/default/ble/lib/include/bt_sys_log.h
+ ../src/config/default/ble/lib/include/bt_sys_log.h \
+ ../src/config/default/ble/lib/include/ble_gap.h \
+ ../src/config/default/ble/lib/include/gap_defs.h
 ../src/config/default/definitions.h:
 ../src/config/default/ble/lib/include/bt_sys.h:
 ../src/config/default/driver/device_support/include/info_block.h:
@@ -314,3 +316,5 @@ build/default/production/_ext/1360937237/app_idle_task.o: \
 ../src/app.h:
 ../src/config/default/osal/osal_freertos_extend.h:
 ../src/config/default/ble/lib/include/bt_sys_log.h:
+../src/config/default/ble/lib/include/ble_gap.h:
+../src/config/default/ble/lib/include/gap_defs.h:

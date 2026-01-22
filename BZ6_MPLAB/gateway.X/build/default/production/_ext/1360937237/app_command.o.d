@@ -249,9 +249,9 @@ build/default/production/_ext/1360937237/app_command.o: \
  ../src/config/default/system/console/src/sys_console_uart_definitions.h \
  ../src/app_led.h ../src/app_command.h ../src/app.h \
  ../src/config/default/osal/osal_freertos_extend.h \
- ../src/app_ble/app_ble_handler.h \
- ../src/config/default/ble/lib/include/gap_defs.h \
  ../src/config/default/ble/lib/include/ble_gap.h \
+ ../src/config/default/ble/lib/include/gap_defs.h \
+ ../src/app_ble/app_ble_handler.h \
  ../src/config/default/ble/lib/include/gap_defs.h \
  ../src/config/default/ble/lib/include/ble_l2cap.h \
  ../src/config/default/ble/lib/include/ble_smp.h \
@@ -521,9 +521,9 @@ build/default/production/_ext/1360937237/app_command.o: \
 ../src/app_command.h:
 ../src/app.h:
 ../src/config/default/osal/osal_freertos_extend.h:
-../src/app_ble/app_ble_handler.h:
-../src/config/default/ble/lib/include/gap_defs.h:
 ../src/config/default/ble/lib/include/ble_gap.h:
+../src/config/default/ble/lib/include/gap_defs.h:
+../src/app_ble/app_ble_handler.h:
 ../src/config/default/ble/lib/include/gap_defs.h:
 ../src/config/default/ble/lib/include/ble_l2cap.h:
 ../src/config/default/ble/lib/include/ble_smp.h:

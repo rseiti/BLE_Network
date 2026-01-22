@@ -55,7 +55,12 @@
 // Section: Global Variables
 // *****************************************************************************
 // *****************************************************************************
-extern uint16_t conn_hdl;
+SCAN_DATA_DEF scan_data[MAX_CONNECTED_DEVICES];
+extern uint8_t no_of_links;
+uint8_t scan_index = 0;
+uint8_t scan_completed;
+ uint8_t advData[]={0x02, 0x01, 0x05, 0x0D, 0x09, 'B', 'L', 'E', '_', 'R', 'S', 'Y'};
+
 
 // *****************************************************************************
 // *****************************************************************************
@@ -119,8 +124,20 @@ void APP_BleGapEvtHandler(BLE_GAP_Event_T *p_event)
         case BLE_GAP_EVT_CONNECTED:
         {
             /* TODO: implement your application code.*/
+            uint8_t tx_phy, rx_phy;
+            uint16_t conn_hdl;
+            
             SYS_CONSOLE_PRINT("\r\nConnected:\r\n");
-            conn_hdl = p_event->eventField.evtConnect.connHandle;
+            for (int i  = 0; i<= MAX_CONNECTED_DEVICES;i++)
+            {
+                 if (memcmp (scan_data[i].MAC.addr, p_event->eventField.evtConnect.remoteAddr.addr,GAP_MAX_BD_ADDRESS_LEN)==0)
+                 {
+                     SYS_CONSOLE_PRINT ("Dispositivo Encontrado - Connect\n\r");
+                     scan_data[i].conn_hdl = p_event->eventField.evtConnect.connHandle;
+                     conn_hdl = p_event->eventField.evtConnect.connHandle;
+                     break;
+                 }
+            } 
 
             uint8_t txPhys = 0, rxPhys = 0;
             
@@ -150,8 +167,16 @@ void APP_BleGapEvtHandler(BLE_GAP_Event_T *p_event)
         {
             /* TODO: implement your application code.*/
             SYS_CONSOLE_PRINT("\r\n\r\nDisconnected!\r\n");         
-            NVIC_SystemReset();
-
+            uint8_t i = 0;
+            for (int i  = 0; i<= MAX_CONNECTED_DEVICES;i++)
+            {
+                 if (scan_data[i].conn_hdl == p_event->eventField.evtDisconnect.connHandle)
+                 {
+                     SYS_CONSOLE_PRINT ("Dispositivo Encontrado -Disconnect\n\r");
+                     scan_data[i].conn_hdl = 0xffff;
+                     break;
+                 }
+            } 
         }
         break;
 
@@ -188,6 +213,80 @@ void APP_BleGapEvtHandler(BLE_GAP_Event_T *p_event)
         case BLE_GAP_EVT_EXT_ADV_REPORT:
         {
             /* TODO: implement your application code.*/
+   /* TODO: implement your application code.*/
+            //SYS_CONSOLE_PRINT("*");
+            char rcv_buf[12];
+            memcpy(rcv_buf,p_event->eventField.evtExtAdvReport.advData,12);
+            if (memcmp(rcv_buf,advData,12)==0)
+            {
+
+            for (int i =0; i<6;i++)
+                scan_data[scan_index].MAC.addr[i] = p_event->eventField.evtExtAdvReport.addr.addr[i];
+            scan_data[scan_index].MAC.addrType = p_event->eventField.evtExtAdvReport.addr.addrType;
+            scan_data[scan_index].rssi = p_event->eventField.evtExtAdvReport.rssi; 
+           
+            SYS_CONSOLE_PRINT("\r\next Found Peer Node\r\n");
+                
+            //uint8_t data_len = 0;
+            //data_len = p_event->eventField.evtExtAdvReport.length;
+             
+            SYS_CONSOLE_PRINT("MAC: %2x %2x %2x %2x - Data: ",p_event->eventField.evtAdvReport.addr.addr[0],p_event->eventField.evtAdvReport.addr.addr[1],p_event->eventField.evtAdvReport.addr.addr[2],p_event->eventField.evtAdvReport.addr.addr[3]);
+            for (int i = 0; i<=12;i++)
+            {
+                    SYS_CONSOLE_PRINT("%c ",p_event->eventField.evtExtAdvReport.advData[i+5]);
+                    scan_data[scan_index].dev_name[i] = p_event->eventField.evtExtAdvReport.advData[i+5];
+            }                    
+            SYS_CONSOLE_PRINT("\r\nEXT_ADV primPhy:");
+            SYS_CONSOLE_PRINT_PHY(p_event->eventField.evtExtAdvReport.priPhy);
+            SYS_CONSOLE_PRINT("EXT_ADV secPhy: ");
+            SYS_CONSOLE_PRINT_PHY(p_event->eventField.evtExtAdvReport.secPhy);
+
+            //SYS_CONSOLE_PRINT_extEVENT(p_event->eventField.evtExtAdvReport.eventType);
+            BLE_GAP_ExtScanningEnable_T extScan;
+            extScan.duration =  0x3E8;//0x2710; //100seconds scan
+            extScan.enable = true; //disable scanning
+            extScan.filterDuplicates = BLE_GAP_SCAN_FD_ENABLE;
+            extScan.period = 0x0000;
+//                if (scan_index > 10)
+//                {
+//                     // found so disable ext scanning
+//                    extScan.enable = false; //disable scanning
+//                    SYS_CONSOLE_PRINT("Scanning Buffer FULL\n\r");
+//                }
+             BLE_GAP_SetExtScanningEnable(BLE_GAP_SCAN_MODE_OBSERVER, &extScan);
+
+                //SYS_CONSOLE_PRINT("\r\next Initiating Connection...\r\n");
+
+//                BLE_GAP_ExtCreateConnPhy_T extCreateConnParam;
+//                extCreateConnParam.le1mPhy.enable = true;
+//                extCreateConnParam.le1mPhy.scanInterval = 0x3C;
+//                extCreateConnParam.le1mPhy.scanWindow = 0x1E;
+//                extCreateConnParam.le1mPhy.connParams.intervalMin = 0x10;
+//                extCreateConnParam.le1mPhy.connParams.intervalMax = 0x10;
+//                extCreateConnParam.le1mPhy.connParams.latency = 0;
+//                extCreateConnParam.le1mPhy.connParams.supervisionTimeout = 0x48;
+//
+//                extCreateConnParam.le2mPhy.enable = true;
+//                extCreateConnParam.le2mPhy.scanInterval = 0x3C;
+//                extCreateConnParam.le2mPhy.scanWindow = 0x1E;
+//                extCreateConnParam.le2mPhy.connParams.intervalMin = 0x10;
+//                extCreateConnParam.le2mPhy.connParams.intervalMax = 0x10;
+//                extCreateConnParam.le2mPhy.connParams.latency = 0;
+//                extCreateConnParam.le2mPhy.connParams.supervisionTimeout = 0x48;
+//
+//                extCreateConnParam.leCodedPhy.enable = true;
+//                extCreateConnParam.leCodedPhy.scanInterval = 0x3C;
+//                extCreateConnParam.leCodedPhy.scanWindow = 0x1E;
+//                extCreateConnParam.leCodedPhy.connParams.intervalMin = 0x10;
+//                extCreateConnParam.leCodedPhy.connParams.intervalMax = 0x10;
+//                extCreateConnParam.leCodedPhy.connParams.latency = 0;
+//                extCreateConnParam.leCodedPhy.connParams.supervisionTimeout = 0x48;
+//
+//                BLE_GAP_ExtCreateConnection(BLE_GAP_INIT_FP_FAL_NOT_USED,
+//                        &(p_event->eventField.evtExtAdvReport.addr),
+//                        &extCreateConnParam);
+              scan_index++;            
+            }
         }
         break;
 
@@ -267,6 +366,8 @@ void APP_BleGapEvtHandler(BLE_GAP_Event_T *p_event)
         case BLE_GAP_EVT_SCAN_TIMEOUT:
         {
             /* TODO: implement your application code.*/
+            SYS_CONSOLE_PRINT("Scan Completed \r\n");     
+            scan_completed = 1;
         }
         break;
 
@@ -358,12 +459,14 @@ void APP_GattEvtHandler(GATT_Event_T *p_event)
         case GATTC_EVT_DISC_PRIM_SERV_RESP:
         {
             /* TODO: implement your application code.*/
+            SYS_CONSOLE_PRINT ("GATT - Primary Service Response\n\r");
         }
         break;
 
         case GATTC_EVT_DISC_PRIM_SERV_BY_UUID_RESP:
         {
             /* TODO: implement your application code.*/
+            SYS_CONSOLE_PRINT ("GATT - Primary Service Response UUID\n\r");
         }
         break;
 

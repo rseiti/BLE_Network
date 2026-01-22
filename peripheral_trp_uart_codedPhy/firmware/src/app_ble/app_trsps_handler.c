@@ -53,13 +53,15 @@
 // Section: Global Variables
 // *****************************************************************************
 // *****************************************************************************
-
+extern uint8_t remote_command[3];
 
 // *****************************************************************************
 // *****************************************************************************
 // Section: Functions
 // *****************************************************************************
 // *****************************************************************************
+
+
 
 void APP_TrspsEvtHandler(BLE_TRSPS_Event_T *p_event)
 {
@@ -96,7 +98,6 @@ void APP_TrspsEvtHandler(BLE_TRSPS_Event_T *p_event)
             uint8_t *data;
             // Retrieve received data length
             BLE_TRSPS_GetDataLength(p_event->eventField.onReceiveData.connHandle, &data_len);
-            //SYS_CONSOLE_PRINT ("Data Source: %02X%02X%02X%02X%02X%02X",p_event->eventField.onReceiveData.);
             while (data_len) {
                 // Allocate memory according to data length
                 data = OSAL_Malloc(data_len);
@@ -105,7 +106,20 @@ void APP_TrspsEvtHandler(BLE_TRSPS_Event_T *p_event)
                 // Retrieve received data
                 BLE_TRSPS_GetData(p_event->eventField.onReceiveData.connHandle, data);
                 // Output received data to UART
-                SYS_CONSOLE_PRINT("%s",data);
+                switch (data[0])
+                {
+                    case BLE_COMMAND_MESSAGE:
+                        SYS_CONSOLE_PRINT ("COMMAND Received %d %d\n\r",data[1],data[2]);
+                        remote_command[0] = 1; 
+                        remote_command[1] = data[1];
+                        remote_command[2] = data[2];
+                        //APP_Remote_Command_Receive(data[1],data[2]);
+                    break;
+                    
+                    case BLE_DATA_MESSAGE:
+                        SYS_CONSOLE_PRINT("%s",data);
+                    break;
+                }
                 // Free memory
                 OSAL_Free(data);
 

@@ -315,6 +315,12 @@ void APP_BleStackInitAdvance(void)
 
     STACK_EventRegister(APP_BleStackCb);
 
+    BLE_GAP_ScanInit();     /* Scan */
+    BLE_GAP_ExtScanInit(MAX_LEN_OF_EXT_ADV_PAYLOAD, MAX_NUM_OF_EXT_ADV_PKT);       /* Enable Extended Scan, Maximum Data Len, Maximum Number of Secondary Packets */
+
+    BLE_GAP_ConnCentralInit();  /* Central */
+    BLE_GAP_ExtConnCentralInit();
+    
 
     BLE_GAP_ExtAdvInit();   /* Enable Extended Advertising */
 
@@ -323,6 +329,8 @@ void APP_BleStackInitAdvance(void)
     BLE_L2CAP_Init();
 
     GATTS_Init(gattsInitParam);
+    
+    GATTC_Init(gattcInitParam);     /* Enable Client Role */
 
 
     BLE_SMP_Init();

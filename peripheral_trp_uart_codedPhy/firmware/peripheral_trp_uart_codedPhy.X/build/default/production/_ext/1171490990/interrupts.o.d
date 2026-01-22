@@ -157,7 +157,9 @@ build/default/production/_ext/1171490990/interrupts.o: \
  ../src/config/default/osal/osal_freertos.h \
  ../src/config/default/system/debug/sys_debug.h ../src/app.h \
  ../src/config/default/osal/osal_freertos_extend.h \
- ../src/config/default/ble/lib/include/bt_sys_log.h
+ ../src/config/default/ble/lib/include/bt_sys_log.h \
+ ../src/config/default/ble/lib/include/ble_gap.h \
+ ../src/config/default/ble/lib/include/gap_defs.h
 ../src/config/default/configuration.h:
 ../src/config/default/user.h:
 ../src/config/default/device.h:
@@ -321,3 +323,5 @@ build/default/production/_ext/1171490990/interrupts.o: \
 ../src/app.h:
 ../src/config/default/osal/osal_freertos_extend.h:
 ../src/config/default/ble/lib/include/bt_sys_log.h:
+../src/config/default/ble/lib/include/ble_gap.h:
+../src/config/default/ble/lib/include/gap_defs.h:

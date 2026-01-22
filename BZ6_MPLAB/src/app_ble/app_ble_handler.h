@@ -75,13 +75,14 @@ extern "C" {
 // Section: Type Definitions
 // *****************************************************************************
 // *****************************************************************************
+#define MAX_PERIPHERAL_DEVICES 10
 typedef struct{
         uint8_t         status;
         BLE_GAP_Addr_T  MAC;
         char            dev_name[12];
         int8_t          rssi;
         uint16_t        conn_hdl;
-}SCAN_DATA_DEF;
+}CONNECTION_DATA_DEF;
 /*******************************************************************************
   Function:
     void APP_BleGapEvtHandler( BLE_GAP_Event_T *p_event )

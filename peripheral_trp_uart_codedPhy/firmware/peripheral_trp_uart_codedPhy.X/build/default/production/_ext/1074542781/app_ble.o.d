@@ -120,11 +120,11 @@ build/default/production/_ext/1074542781/app_ble.o: \
  ../src/third_party/rtos/FreeRTOS/Source/include/task.h \
  ../src/config/default/device.h \
  ../src/config/default/ble/lib/include/bt_sys_log.h \
+ ../src/config/default/ble/lib/include/ble_gap.h \
+ ../src/config/default/ble/lib/include/gap_defs.h \
  ../src/app_ble/app_ble.h \
  ../src/config/default/ble/lib/include/stack_mgr.h \
  ../src/config/default/ble/lib/include/mba_error_defs.h \
- ../src/config/default/ble/lib/include/gap_defs.h \
- ../src/config/default/ble/lib/include/ble_gap.h \
  ../src/config/default/ble/lib/include/gap_defs.h \
  ../src/config/default/ble/lib/include/ble_l2cap.h \
  ../src/config/default/ble/lib/include/ble_smp.h \
@@ -259,11 +259,11 @@ build/default/production/_ext/1074542781/app_ble.o: \
 ../src/third_party/rtos/FreeRTOS/Source/include/task.h:
 ../src/config/default/device.h:
 ../src/config/default/ble/lib/include/bt_sys_log.h:
+../src/config/default/ble/lib/include/ble_gap.h:
+../src/config/default/ble/lib/include/gap_defs.h:
 ../src/app_ble/app_ble.h:
 ../src/config/default/ble/lib/include/stack_mgr.h:
 ../src/config/default/ble/lib/include/mba_error_defs.h:
-../src/config/default/ble/lib/include/gap_defs.h:
-../src/config/default/ble/lib/include/ble_gap.h:
 ../src/config/default/ble/lib/include/gap_defs.h:
 ../src/config/default/ble/lib/include/ble_l2cap.h:
 ../src/config/default/ble/lib/include/ble_smp.h:

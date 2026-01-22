@@ -68,8 +68,9 @@
 // Section: Global Data Definitions
 // *****************************************************************************
 // *****************************************************************************
-extern SCAN_DATA_DEF scan_data[MAX_CONNECTED_DEVICES];
-
+extern CONNECTION_DATA_DEF scan_data[MAX_PERIPHERAL_DEVICES];
+extern uint8_t scan_completed;
+extern uint8_t scan_index;
 
 
 
@@ -93,8 +94,8 @@ APP_DATA appData;
 uint8_t no_of_links;// No of connected peripheral devices
 uint8_t link_index = 0;// link index
 uint8_t uart_data;
-
-char send_msg[] = "Standard Message from Host\n\r";
+#define STANDARD_MESSAGE "Standard Message from Host\n\r"
+char send_msg[30];
 // *****************************************************************************
 // *****************************************************************************
 // Section: Application Callback Functions
@@ -139,7 +140,7 @@ void APP_Initialize ( void )
     /* TODO: Initialize your application's state machine and other
      * parameters.
      */
-    for (int i = 0; i<MAX_CONNECTED_DEVICES;i++)
+    for (int i = 0; i<MAX_PERIPHERAL_DEVICES;i++)
         scan_data[i].conn_hdl = 0xffff;
 }
 
@@ -202,22 +203,40 @@ void APP_Ble_Start_Scan(void)
     BLE_GAP_ExtScanningEnable_T extScan;
     extScan.duration = 0x3E8;  // 0x3E8 20 sec   | 0x2710 - 100 sec scan without connection
     extScan.enable =  true;
-    extScan.filterDuplicates = BLE_GAP_SCAN_FD_DISABLE;
+    extScan.filterDuplicates = BLE_GAP_SCAN_FD_ENABLE;
     extScan.period = 0x0000;
     BLE_GAP_SetExtScanningEnable(BLE_GAP_SCAN_MODE_OBSERVER, &extScan );
     // Output the status string to UART
     SYS_CONSOLE_PRINT("\r\n\r\n--Scanning 100 seconds\r\n");
 }
 
+void APP_Ble_Scan_List (void)
+{
+    if (scan_completed)
+    {
+         SYS_CONSOLE_PRINT("Scanning List\r\n");
+         SYS_CONSOLE_PRINT(" Index     MAC      RSSI   Name\n\r");
+         for (int i = 0 ; i<scan_index;i++)
+         {
+             SYS_CONSOLE_PRINT(" %2d   %02X%02X%02X%02X%02X%02X   %d  ",i, scan_data[i].MAC.addr[5], scan_data[i].MAC.addr[4],   \
+                                                                             scan_data[i].MAC.addr[3], scan_data[i].MAC.addr[2],   \
+                                                                             scan_data[i].MAC.addr[1], scan_data[i].MAC.addr[0], scan_data[i].rssi );  
+             SYS_CONSOLE_PRINT("%s\n\r",scan_data[i].dev_name);
+         }
+    }
+    else
+         SYS_CONSOLE_PRINT("Scanning Process...\r\n");
+}
+
 void APP_Ble_Connected_List (void)
 {
   SYS_CONSOLE_PRINT("Connected List\n\r");
-  SYS_CONSOLE_PRINT(" Index        MAC      HDL   Name\n\r");
-  for (int i = 0 ; i<MAX_CONNECTED_DEVICES;i++)
+  SYS_CONSOLE_PRINT(" Index    MAC      HDL   Name\n\r");
+  for (int i = 0 ; i<MAX_PERIPHERAL_DEVICES;i++)
   {
       if (scan_data[i].conn_hdl != 0xffff)
       {
-        SYS_CONSOLE_PRINT(" %2d   %02X%02X%02X%02X%02X%02X   %d  ",i, scan_data[i].MAC.addr[5], scan_data[i].MAC.addr[4],   \
+        SYS_CONSOLE_PRINT(" %2d   %02X%02X%02X%02X%02X%02X   %04X  ", i, scan_data[i].MAC.addr[5], scan_data[i].MAC.addr[4],   \
                                                                       scan_data[i].MAC.addr[3], scan_data[i].MAC.addr[2],   \
                                                                       scan_data[i].MAC.addr[1], scan_data[i].MAC.addr[0], scan_data[i].conn_hdl );  
         SYS_CONSOLE_PRINT("%s\n\r",scan_data[i].dev_name);
@@ -227,7 +246,17 @@ void APP_Ble_Connected_List (void)
 
 void APP_Ble_Send_Message (uint8_t index)
 {
+    send_msg[0] = BLE_DATA_MESSAGE;
+    sprintf (&send_msg[1],"%s",STANDARD_MESSAGE,sizeof(STANDARD_MESSAGE));
     BLE_TRSPC_SendData(scan_data[index].conn_hdl, sizeof(send_msg),&send_msg);
+}
+
+void APP_Ble_Send_Remote_Command (uint8_t index, uint8_t command,uint8_t remote_index)
+{
+    send_msg[0] = BLE_COMMAND_MESSAGE;
+    send_msg[1] = command;
+    send_msg[2] = remote_index;
+    BLE_TRSPC_SendData(scan_data[index].conn_hdl, (uint16_t) 3,&send_msg);
 }
 /******************************************************************************
   Function:
