@@ -53,7 +53,8 @@
 // Section: Global Variables
 // *****************************************************************************
 // *****************************************************************************
-SENSOR_DATA *remote_data;
+SENSOR_DATA *temp_data;
+SENSOR_DATA remote_data;
 uint8_t restransmit_data;
 // *****************************************************************************
 // *****************************************************************************
@@ -107,8 +108,9 @@ void APP_TrspcEvtHandler(BLE_TRSPC_Event_T *p_event)
                     
                 case BLE_SENSOR_DATA:
                     SYS_CONSOLE_PRINT("Sensor: ");
-                    
-                    memcpy (remote_data,&data,sizeof(remote_data));
+                    //SENSOR_DATA *remote_data;
+                    temp_data = data;
+                    remote_data = *temp_data;
                     restransmit_data=1;
                     break;
 
