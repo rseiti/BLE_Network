@@ -107,10 +107,10 @@ void APP_TrspcEvtHandler(BLE_TRSPC_Event_T *p_event)
                         break;
                     
                     case BLE_SENSOR_DATA:
-                        SYS_CONSOLE_PRINT("Sensor: ");
+                        //SYS_CONSOLE_PRINT("Sensor: ");
                         SENSOR_DATA *remote_data;
                         remote_data = data;
-                        SYS_CONSOLE_PRINT("Source: %02X%02X\n\r",remote_data->MAC[0],remote_data->MAC[1]);
+                        //SYS_CONSOLE_PRINT("Source: %02X%02X - %02X\n\r",remote_data->MAC[0],remote_data->MAC[1],remote_data->buttons);
                         uint8_t index;
                         if (remote_data->MAC[0]==0x22)
                         {
@@ -119,9 +119,7 @@ void APP_TrspcEvtHandler(BLE_TRSPC_Event_T *p_event)
                         if (remote_data->MAC[0]==0x33)
                             index = 1;
                             //memcpy(&remote_sensor[0],remote_data,sizeof(remote_data));
-                        remote_sensor[index].MAC[0] = remote_data->MAC[0];
-                        remote_sensor[index].temperature = remote_data->temperature;
-                        remote_sensor[index].battery = remote_data->battery;   
+                        remote_sensor[index] = *remote_data;  
                         //remote_sensor[index].name = remote_data->name;
                         
 //                        for (int i = 1; i<=data_len;i++)

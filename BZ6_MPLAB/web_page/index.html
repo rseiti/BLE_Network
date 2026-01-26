@@ -236,13 +236,34 @@ function conectar(){
           <div class="led" style="background:${d.color}; box-shadow:0 0 12px ${d.color}"></div>
         </div>
 
-        <button class="btn" onclick="openModal(${d.id})">Abrir detalhes</button>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+		  <button class="btn" onclick="openModal(${d.id})">Detalhes</button>
+		  <button class="btn" onclick="sendCommand(${d.id}, 'LED_ON')">Scan</button>
+		  <button class="btn" onclick="sendCommand(${d.id}, 'LED_OFF')">Connect</button>
+		  <button class="btn" onclick="sendCommand(${d.id}, 'TOGGLE')">Start</button>
+		</div>
       `;
       container.appendChild(el);
     });
   }
 
   let current = null;
+  
+  function sendCommand(deviceId, command) {
+  if (!ws || ws.readyState !== 1) {
+    alert("WebSocket não conectado");
+    return;
+  }
+
+  const payload = {
+    id: deviceId,
+    cmd: command,
+    timestamp: Date.now()
+  };
+
+  ws.send(JSON.stringify(payload));
+  console.log("Enviado:", payload);
+}
 
   function openModal(id) {
     current = devices.find(d => d.id === id);

@@ -319,7 +319,7 @@ void APP_Initialize ( void )
     local_data.nwk_id = 1;
     restransmit_data = 0;
     
-//    BLE_GAP_Addr_T devAddr;
+    BLE_GAP_Addr_T devAddr;
 //   
 //    
 //    static uint32_t uid[4];

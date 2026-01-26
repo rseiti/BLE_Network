@@ -192,7 +192,7 @@ void APP_WSS_Task(void)
               {
                 if (app_wss_data.connection_status[i] == 1)
                 {
-                    SYS_CONSOLE_PRINT ("[APP_WSS] Send Data %d\n\r",i);
+                    //SYS_CONSOLE_PRINT ("[APP_WSS] Send Data %d\n\r",i);
                     //SYS_WSS_sendMessage(1, SYS_WSS_FRAME_TEXT, wss_msg, 10 , i);
                     wss_msg[0] = "\0";
                     strcpy((char *) wss_msg, SENSOR_DATA_HEADER);
@@ -205,7 +205,7 @@ void APP_WSS_Task(void)
                     sprintf (sensor_data,SENSOR_DATA_TEMPLATE,3,remote_sensor[1].temperature,remote_sensor[1].battery,remote_sensor[1].buttons,0,0,0,remote_sensor[1].name);
                     strcat((char *) wss_msg, sensor_data);
                     strcat((char *) wss_msg, SENSOR_DATA_END);
-                    SYS_CONSOLE_PRINT ("Data: %s\n\r",wss_msg);
+                    //SYS_CONSOLE_PRINT ("Data: %s\n\r",wss_msg);
                     SYS_WSS_sendMessage(1, SYS_WSS_FRAME_TEXT, wss_msg, strlen(wss_msg) , i);
                 }
               }

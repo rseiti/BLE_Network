@@ -54,6 +54,7 @@
 
 SENSOR_APP_DATA sensor_appData;
 uint8_t sensor_data_enable;
+extern SENSOR_DATA local_data;
 
 // *****************************************************************************
 // *****************************************************************************
@@ -134,9 +135,23 @@ void SENSOR_APP_Tasks ( void )
         {
 
             USER_LED_Toggle();
+            local_data.counter = 0;    
+            local_data.buttons = 0;
+            if (!SWITCH3_Get())
+                local_data.buttons += 1;
+            if (!SWITCH2_Get())
+                local_data.buttons += 2;
+            
             if (sensor_data_enable == 1)
             {
-                RGB_LED_RED_Toggle();
+               if (local_data.led == 1)
+                {
+                    RGB_LED_GREEN_On();
+                    local_data.led = 0;
+                }else{
+                    RGB_LED_GREEN_Off();
+                    local_data.led = 1;
+                } 
                 APP_Ble_Send_Sensor_data();
             }
             break;
