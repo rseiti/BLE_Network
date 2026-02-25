@@ -51,6 +51,7 @@
 #include "system/console/sys_console.h"
 #include "definitions.h"
 #include "app.h"
+#include "config/default/system/wss/app_wss.h"
 // *****************************************************************************
 // *****************************************************************************
 // Section: Global Variables
@@ -58,8 +59,10 @@
 // *****************************************************************************
 CONNECTION_DATA_DEF scan_data[MAX_PERIPHERAL_DEVICES];
 extern uint8_t no_of_links;
-uint8_t scan_index = 0;
-uint8_t scan_completed;
+extern uint32_t remote_scan;
+extern uint8_t  wss_data;
+uint32_t scan_index = 0;
+uint32_t scan_completed;
  uint8_t advData[]={0x02, 0x01, 0x05, 0x0D, 0x09, 'B', 'L', 'E', '_', 'R', 'S', 'Y'};
 
 // *****************************************************************************
@@ -130,9 +133,11 @@ void APP_BleGapEvtHandler(BLE_GAP_Event_T *p_event)
             {
                  if (memcmp (scan_data[i].MAC.addr, p_event->eventField.evtConnect.remoteAddr.addr,GAP_MAX_BD_ADDRESS_LEN)==0)
                  {
-                     SYS_CONSOLE_PRINT ("Dispositivo Encontrado - Connect\n\r");
                      scan_data[i].conn_hdl = p_event->eventField.evtConnect.connHandle;
+                     SYS_CONSOLE_PRINT ("Dispositivo Encontrado - Connect  - %04X\n\r",scan_data[i].conn_hdl);
+                     
                      conn_hdl = p_event->eventField.evtConnect.connHandle;
+                     wss_data = APP_WSS_DATA_DEVICE_ADD;
                      break;
                  }
             } 
@@ -262,12 +267,13 @@ void APP_BleGapEvtHandler(BLE_GAP_Event_T *p_event)
             //uint8_t data_len = 0;
             //data_len = p_event->eventField.evtExtAdvReport.length;
              
-            SYS_CONSOLE_PRINT("MAC: %2x %2x %2x %2x - Data: ",p_event->eventField.evtAdvReport.addr.addr[0],p_event->eventField.evtAdvReport.addr.addr[1],p_event->eventField.evtAdvReport.addr.addr[2],p_event->eventField.evtAdvReport.addr.addr[3]);
-            for (int i = 0; i<=12;i++)
+            SYS_CONSOLE_PRINT("MAC: %02X %02X %02X %02X - Data: ",p_event->eventField.evtExtAdvReport.addr.addr[3],p_event->eventField.evtExtAdvReport.addr.addr[2],p_event->eventField.evtExtAdvReport.addr.addr[1],p_event->eventField.evtExtAdvReport.addr.addr[0]);
+            for (int i = 0; i<12;i++)
             {
-                    SYS_CONSOLE_PRINT("%c ",p_event->eventField.evtExtAdvReport.advData[i+5]);
+                    SYS_CONSOLE_PRINT("%c",p_event->eventField.evtExtAdvReport.advData[i+5]);
                     scan_data[scan_index].dev_name[i] = p_event->eventField.evtExtAdvReport.advData[i+5];
-            }                    
+            }               
+            scan_data[scan_index].dev_name[12] = '\0';
             SYS_CONSOLE_PRINT("\r\nEXT_ADV primPhy:");
             SYS_CONSOLE_PRINT_PHY(p_event->eventField.evtExtAdvReport.priPhy);
             SYS_CONSOLE_PRINT("EXT_ADV secPhy: ");
@@ -401,6 +407,8 @@ void APP_BleGapEvtHandler(BLE_GAP_Event_T *p_event)
             /* TODO: implement your application code.*/
             SYS_CONSOLE_PRINT("Scan Completed \r\n");     
             scan_completed = 1;
+            if (remote_scan == 1)
+                remote_scan = 2;
         }
         break;
 

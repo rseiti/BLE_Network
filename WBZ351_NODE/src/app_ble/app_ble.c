@@ -199,7 +199,15 @@ static void APP_BleConfigBasic(void)
     //uint8_t advData[]={0x02, 0x01, 0x05, 0x0D, 0x09, 0x42, 0x4C, 0x45, 0x5F, 0x52, 0x53, 0x59, 0x2D, 0x31, 0x32, 0x33, 0x34};
     
     uint8_t advData[]={0x02, 0x01, 0x05, 0x0D, 0x09, 'B', 'L', 'E', '_', 'R', 'S', 'Y', '-', '1', '2', '3','4'};
-    
+    BLE_GAP_Addr_T devAddr;
+    BLE_GAP_GetDeviceAddr(&devAddr);
+    local_data.MAC[0] = devAddr.addr[0];
+    local_data.MAC[1] = devAddr.addr[1];
+    local_data.MAC[2] = devAddr.addr[2];
+    local_data.MAC[3] = devAddr.addr[3];
+    local_data.MAC[4] = devAddr.addr[4];
+    local_data.MAC[5] = devAddr.addr[5];
+    sprintf (&local_data.name,"BLE_RSY-%02X%02X",local_data.MAC[1],local_data.MAC[0]);
     for (int i = 0; i<12;i++)
         advData[5+i] = local_data.name[i]; 
     

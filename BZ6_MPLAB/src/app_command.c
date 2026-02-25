@@ -23,8 +23,8 @@
 #include "app_ble_handler.h"
 
 extern CONNECTION_DATA_DEF scan_data[MAX_PERIPHERAL_DEVICES];
-extern uint8_t scan_completed;
-extern uint8_t scan_index;
+extern uint32_t scan_completed;
+extern uint32_t scan_index;
 
 
 

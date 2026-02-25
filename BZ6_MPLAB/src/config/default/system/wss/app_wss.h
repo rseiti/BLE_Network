@@ -52,7 +52,12 @@ typedef enum
 
 } APP_WSS_STATES;
 
-
+typedef enum
+{
+    APP_WSS_DATA_DEVICE_ADD=0,
+    APP_WSS_DATA_DEVICE_UPDATE,
+    APP_WSS_DATA_DEVICE_REMOVE,
+} APP_WSS_DATA_CMD;
 
 typedef struct
 {
@@ -60,10 +65,15 @@ typedef struct
     uint8_t connection_status[SYS_WSS_MAX_NUM_CLIENTS];        
 }APP_WSS_CONNECTION;
 
-#define SENSOR_DATA_HEADER "{\"devices\":["
-#define SENSOR_DATA_TEMPLATE "{\"id\":%d,\"temp\":%d,\"battery\":%d,\"button\":%d,\"r\":%d,\"g\":%d,\"b\":%d,\"model\":\"%s\"}"
-#define SENSOR_DATA_END "]}\0"
+#define SENSOR_NEW_DEV_HEADER "{\"cmd\":\"device_add\",\"device\":{\"id\":%d,\"name\":\"%s\",\"model\":\"%s\",\"MAC\":\"%02X:%02X:%02X:%02X:%02X:%02X\"}}\0"
 
+#define SENSOR_DATA_HEADER "{\"cmd\":\"device_update\",\"id\":%d,\"parentMAC\":\"%02X:%02X:%02X:%02X:%02X:%02X\",\"temp\":%d,\"battery\":%d,\"button\":%d,\"r\":%d,\"g\":%d,\"b\":%d}\0"
+
+#define SENSOR_REMOVE_DEV_HEADER "{\"cmd\":\"device_remove\",\"id\":%d]}\0"
+
+#define SCAN_DATA_HEADER "{\"cmd\":\"scan_result\",\"clientId\":1,\"scan\":["
+#define SCAN_DATA_TEMPLATE "{\"id\":\"%02X:%02X\",\"name\":\"%s\"}"
+#define SCAN_DATA_END "]}\0"
 
 
 void wss_app_init (void);

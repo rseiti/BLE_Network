@@ -60,6 +60,7 @@
 #include "ble_dtm.h"
 #include "ble_dm/ble_dm.h"
 #include "ble_gcm/ble_dd.h"
+#include "app_led.h"
 
 
 // DOM-IGNORE-BEGIN
@@ -75,6 +76,8 @@ extern "C" {
 // Section: Type Definitions
 // *****************************************************************************
 // *****************************************************************************
+
+
 #define MAX_PERIPHERAL_DEVICES 10
 typedef struct{
         uint8_t         status;
@@ -82,6 +85,7 @@ typedef struct{
         char            dev_name[12];
         int8_t          rssi;
         uint16_t        conn_hdl;
+        SENSOR_DATA     sensor_data;
 }CONNECTION_DATA_DEF;
 /*******************************************************************************
   Function:

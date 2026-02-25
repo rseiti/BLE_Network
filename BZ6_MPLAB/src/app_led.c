@@ -100,6 +100,7 @@ void APP_LED_Initialize ( void )
     local_sensor.temperature = 330;
     local_sensor.battery = 2700;
     local_sensor.led = 1;
+    sprintf (local_sensor.name, "ETH_GW"); 
     sprintf (local_sensor.model,"PIC32CX-BZ6");
 
     /* TODO: Initialize your application's state machine and other

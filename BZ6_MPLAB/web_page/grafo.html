@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Topologia em Árvore – IoT</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+  body {
+    margin: 0;
+    background: #0f172a;
+    color: #e5e7eb;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
+  header {
+    padding: 14px 20px;
+    border-bottom: 1px solid #1e293b;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  header h1 {
+    margin: 0;
+    font-size: 20px;
+  }
+
+  .nav-btn {
+    background: #020617;
+    border: 1px solid #1e293b;
+    color: #e5e7eb;
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  .nav-btn:hover {
+    border-color: #38bdf8;
+    color: #38bdf8;
+  }
+
+  main {
+    padding: 16px;
+  }
+
+  svg {
+    width: 100%;
+    height: 520px;
+    background: #020617;
+    border-radius: 16px;
+  }
+
+  .node-label {
+    font-size: 12px;
+    fill: #e5e7eb;
+    pointer-events: none;
+  }
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Topologia em Árvore – IoT</h1>
+  <button class="nav-btn" onclick="window.location.href='index.html'">
+    Dashboard
+  </button>
+</header>
+
+<main>
+  <svg id="network"></svg>
+</main>
+
+<script>
+/* =========================
+   MODELO DE DADOS (SIMULAÇÃO)
+========================= */
+let nodes = [];
+/*let nodes = [
+  { id: "R", name: "Root", status: "running" },
+  { id: "A", name: "Node A", status: "connected" },
+  { id: "B", name: "Node B", status: "connected" },
+  { id: "C", name: "Node C", status: "idle" },
+  { id: "D", name: "Node D", status: "idle" }
+];*/
+
+let links = [];
+/*let links = [
+  { parent: "R", child: "A" },
+  { parent: "R", child: "B" },
+  { parent: "A", child: "C" },
+  { parent: "A", child: "D" }
+];*/
+
+/* =========================
+   LAYOUT EM ÁRVORE
+========================= */
+
+function layoutTree() {
+  const levelGap = 120;
+  const nodeGap  = 140;
+  const startY   = 80;
+  const centerX  = 400;
+
+  const levels = {};
+
+  function walk(id, level = 0) {
+    if (!levels[level]) levels[level] = [];
+    if (!levels[level].includes(id)) levels[level].push(id);
+
+    links
+      .filter(l => l.parent === id)
+      .forEach(l => walk(l.child, level + 1));
+  }
+
+  const root = nodes.find(n => n.parentMAC==='FF:FF:FF:FF:FF:FF');
+	console.log(
+	  "Nodes:", nodes,
+	  "Links:", links.map(l => `${l.parent} → ${l.child}`,
+	  "Levels:", levels)
+	);
+  if (root)
+  {  
+	console.log("Root encontrado:", root.MAC);
+	walk(root.MAC); // nó raiz
+	root.y = startY;
+	root.x = centerX;
+	
+  }
+
+  Object.keys(levels).forEach(level => {
+    const count = levels[level].length;
+    const y = startY + level * levelGap;
+    const startX = centerX - ((count - 1) * nodeGap) / 2;
+
+    levels[level].forEach((id, i) => {
+      const n = nodes.find(n => n.MAC === id);
+      if (!n) return;
+      n.x = startX + i * nodeGap;
+      n.y = y;
+    });
+  });
+}
+
+/* =========================
+	Conexao WSS
+==========================*/
+function conectar(){
+  ws=new WebSocket("ws://192.168.5.205:8000");
+
+  ws.onopen=()=>{
+    setInterval(()=>ws.readyState===1 && ws.send("KA"),10000);
+  };
+
+  ws.onmessage=(e)=>{
+    if(e.data==="KA") return;
+    const data=JSON.parse(e.data);
+	
+	if (data.cmd === "device_add") {
+	  // evita duplicar
+	  if (nodes.find(d => d.id === data.device.id)) return;
+
+	  nodes.push({
+		id: data.device.id,
+		name: data.device.name,
+		model: data.device.model,
+		MAC: data.device.MAC,
+//		temp: 0,
+//		button: false,
+//		battery: 0,
+//		color: "#64748b",
+//		scanList: [],
+//		selected: "",
+		status: "connected"
+	  });
+	  const d = nodes.find(d => d.id === data.device.id);
+	  if (!d) return;
+	  console.log("ID: %d %d Name %s", d.id, data.device.id, d.name);
+	  if (links.find(l=>l.id === data.device.id)) return;
+	  links.push({
+		id: data.device.id,
+		parent: data.device.MAC,
+		child: data.device.MAC
+	  });
+	  
+	  renderNetwork();
+	}
+
+   if (data.cmd === "device_update") {
+	  const d = nodes.find(d => d.id === data.id);
+	  if (!d) return;
+	  if (data.parentMAC != d.MAC)
+		d.parentMAC = data.parentMAC;
+	  else
+		d.parentMAC = 'FF:FF:FF:FF:FF:FF'
+	  d.temp = data.temp / 10;
+	  d.button = data.button;
+	  d.battery = data.battery;
+	  d.color = `rgb(${data.r},${data.g},${data.b})`;
+	  d.status = "running";
+//	  if (data.parentMAC != d.MAC)
+//	  {	  
+		  const l = links.find(l=>l.id === data.id);
+		  if (!l) return;
+		  l.parent = d.parentMAC;
+//	  }
+	  renderNetwork();
+	}
+	
+	if (data.cmd === "device_remove") {
+	  devices = devices.filter(d => d.id !== data.id);
+	  //render();
+	}
+
+
+    if(data.cmd==="scan_result"){
+      const d=devices.find(x=>x.id===data.clientId);
+      if(!d) return;
+      if(JSON.stringify(d.scanList)!==JSON.stringify(data.scan)){
+        d.scanList=data.scan;
+        //render();
+      }
+    }
+  };
+}	
+
+/* =========================
+   RENDERIZAÇÃO SVG
+========================= */
+
+function renderNetwork() {
+
+  const svg = document.getElementById("network");
+  svg.innerHTML = "";
+  layoutTree();
+  // Conexões
+  links.forEach(l => {
+    const p = nodes.find(n => n.MAC === l.parent);
+    const c = nodes.find(n => n.MAC === l.child);
+	if (!p || !c) return;
+
+    svg.innerHTML += `
+      <line x1="${p.x}" y1="${p.y + 26}"
+            x2="${c.x}" y2="${c.y - 26}"
+            stroke="#38bdf8"
+            stroke-width="2" />
+    `;
+  });
+
+  // Nós
+  nodes.forEach(n => {
+    const color =
+      n.status === "running"   ? "#22c55e" :
+      n.status === "connected" ? "#3b82f6" :
+      n.status === "error"     ? "#ef4444" :
+      "#64748b";
+
+    svg.innerHTML += `
+      <circle cx="${n.x}" cy="${n.y}" r="26"
+              fill="${color}"
+              onclick="nodeClick(${n.id})"
+              style="cursor:pointer"/>
+
+      <text x="${n.x}" y="${n.y + 44}"
+            text-anchor="middle"
+            class="node-label">
+        ${n.name}
+      </text>
+    `;
+  });
+}
+
+/* =========================
+   INTERAÇÃO
+========================= */
+
+function nodeClick(id) {
+  const d = nodes.find(d => d.id === id);
+  console.log("ID: %d  Name %s", d.id, d.name);
+	  if (!d) return;
+
+  alert(
+    "Dispositivo: " + d.name +
+	"\nModelo: " + d.model +
+	"\nMAC: " + d.MAC +
+    "\nStatus: " + d.status
+  );
+}
+
+/* =========================
+   SIMULAÇÃO DINÂMICA
+========================= */
+
+function simulate() {
+  const nonRoot = nodes.filter(n => n.id !== "R");
+  const rnd = nonRoot[Math.floor(Math.random() * nonRoot.length)];
+
+  rnd.status =
+    rnd.status === "idle" ? "connected" :
+    rnd.status === "connected" ? "running" :
+    "idle";
+
+  renderNetwork();
+}
+
+/* =========================
+   INICIALIZAÇÃO
+========================= */
+
+//layoutTree();
+//renderNetwork();
+conectar();
+//setInterval(simulate, 2500);
+
+</script>
+
+</body>
+</html>

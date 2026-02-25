@@ -1,297 +1,192 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <title>Dashboard IoT</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta charset="UTF-8" />
+<title>Dashboard IoT</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 
-  <style>
-    :root {
-      --bg: #0f172a;
-      --card: #020617;
-      --primary: #38bdf8;
-      --text: #e5e7eb;
-      --muted: #94a3b8;
-      --danger: #ef4444;
-    }
-
-    * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
-
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-    }
-
-    header {
-      padding: 20px 32px;
-      border-bottom: 1px solid #1e293b;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    header h1 { margin: 0; font-size: 22px; }
-
-    main {
-      padding: 32px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 24px;
-    }
-
-    .card {
-      background: var(--card);
-      border-radius: 16px;
-      padding: 20px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .card h2 {
-      margin: 0;
-      font-size: 16px;
-      color: var(--primary);
-    }
-
-    .temp {
-      font-size: 36px;
-      font-weight: bold;
-    }
-
-    .row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 14px;
-      color: var(--muted);
-    }
-
-    .led {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      background: red;
-      box-shadow: 0 0 12px red;
-      border: 2px solid #020617;
-    }
-
-    .btn {
-      background: #020617;
-      border: 1px solid #1e293b;
-      color: var(--text);
-      padding: 8px 12px;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .btn:hover { border-color: var(--primary); color: var(--primary); }
-
-    .modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.6);
-      display: none;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .modal-content {
-      background: var(--card);
-      padding: 24px;
-      border-radius: 16px;
-      width: 360px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .modal-content h3 { margin: 0; color: var(--primary); }
-
-    input[type="color"] {
-      width: 100%;
-      height: 48px;
-      border: none;
-      border-radius: 8px;
-    }
-
-    .close {
-      text-align: right;
-      cursor: pointer;
-      color: var(--muted);
-    }
-
-    footer {
-      padding: 12px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 12px;
-    }
-  </style>
+<style>
+:root {
+  --bg:#0f172a; --card:#020617; --primary:#38bdf8;
+  --text:#e5e7eb; --muted:#94a3b8;
+}
+*{box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+body{margin:0;background:var(--bg);color:var(--text);}
+header{padding:20px 32px;border-bottom:1px solid #1e293b;
+display:flex;justify-content:space-between;align-items:center;}
+main{padding:32px;display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;}
+.card{background:var(--card);border-radius:16px;padding:20px;
+box-shadow:0 10px 25px rgba(0,0,0,.3);
+display:flex;flex-direction:column;gap:12px;}
+.temp{font-size:36px;font-weight:bold;}
+.row{display:flex;justify-content:space-between;color:var(--muted);}
+.led{width:26px;height:26px;border-radius:50%;}
+.btn,.nav-btn{
+background:#020617;border:1px solid #1e293b;color:var(--text);
+padding:8px 12px;border-radius:8px;cursor:pointer;}
+.btn:hover,.nav-btn:hover{border-color:var(--primary);color:var(--primary);}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:12px;}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);
+display:none;justify-content:center;align-items:center;}
+.modal-content{background:var(--card);padding:24px;border-radius:16px;width:360px;}
+</style>
 </head>
 
 <body>
 
 <header>
   <h1>Dashboard IoT – Demonstração</h1>
-  <div>Status do sistema: <span style="color:#22c55e">ONLINE</span></div>
+  <button class="nav-btn" onclick="window.location.href='grafo.html'">Network</button>
+  <div>Status: <span style="color:#22c55e">ONLINE</span></div>
 </header>
 
 <main id="devices"></main>
 
-<footer>
-  Microchip Technology Inc. - developed by Ricardo Seiti - ricardo.seiti@microchip.com
-</footer>
+<footer>Microchip Technology Inc.</footer>
 
-<!-- MODAL -->
 <div class="modal" id="modal">
   <div class="modal-content">
-    <div class="close" onclick="closeModal()">✕</div>
-    <h3 id="modalTitle">Dispositivo</h3>
-	<div>Modelo: <span id="modalModel"></span></div>
-	<div>MAC Device: <span id="modalMAC"></span></div>
-	<div>Parent MAC: <span id="modalParentMAC"></span></div>
-	<div>RSSI: <span id="modalRSSI"></span>dBm</div>
-    <div>Temperatura: <span id="modalTemp"></span> °C</div>
-	<div>Bateria: <span id="modalBat"></span> V</div>
-    <div>Estado do botão: <span id="modalBtn"></span></div>
-
-    <label>Controle do LED RGB</label>
+    <div style="text-align:right;cursor:pointer" onclick="closeModal()">✕</div>
+    <h3 id="modalTitle"></h3>
+    <div>Modelo: <span id="modalModel"></span></div>
+    <div>MAC: <span id="modalMAC"></span></div>
+    <div>Parent MAC: <span id="modalParentMAC"></span></div>
+    <div>RSSI: <span id="modalRSSI"></span> dBm</div>
+    <div>Temp: <span id="modalTemp"></span> °C</div>
+    <div>Bateria: <span id="modalBat"></span> V</div>
+    <div>Botão: <span id="modalBtn"></span></div>
     <input type="color" id="colorPicker" onchange="changeColor(this.value)">
   </div>
 </div>
 
 <script>
-  const devices = Array.from({ length: 6 }, (_, i) => ({
-    id: i + 1,
-    temp: (18 + Math.random() * 12).toFixed(1),
-    button: Math.random() > 0.5,
-	battery: 3300,
-	MAC: 0102030405060708,
-	parentMAC: 1122334455667788,
-	model: "Microchip",
-    color: "#ff0000"
-  }));
- 
+let ws=null;
+
+const devices = [];
+
 function conectar(){
- 
-  ws = new WebSocket("ws://192.168.5.205:8000");
+  ws=new WebSocket("ws://192.168.5.205:8000");
 
-	ws.onopen = () => {
-	  console.log("WebSocket conectado");
-
-	  setInterval(() => {
-      if (ws.readyState === WebSocket.OPEN) {
-        ws.send("KA");   // keep-alive
-        }
-      }, 10000); // a cada 10s
-	};
-
-	ws.onmessage = (event) => {
-	  const data = JSON.parse(event.data);
-
-	  data.devices.forEach((dev, i) => {
-		devices[i].temp = dev.temp;
-		devices[i].button = dev.button;
-		devices[i].battery = dev.battery;
-		devices[i].color = `rgb(${dev.r},${dev.g},${dev.b})`;
-		devices[i].model = dev.model;
-	  });
-
-	  render();
-	};
-
-	ws.onerror = (e) => {
-	  console.error("Erro no WebSocket", e);
-	};
-
-	ws.onclose = () => {
-	  console.warn("WebSocket desconectado");
-	};
-};
-
-  const container = document.getElementById("devices");
-
-  function render() {
-    container.innerHTML = "";
-    devices.forEach(d => {
-      const el = document.createElement("div");
-      el.className = "card";
-      el.innerHTML = `
-        <h2>Dispositivo ${d.id}</h2>
-        <div class="temp">${d.temp/10} °C</div>
-
-        <div class="row">
-          <span>Botão:</span>
-          <strong style="color:${d.button ? '#22c55e' : '#ef4444'}">
-            ${d.button ? "LIGADO" : "DESLIGADO"}
-          </strong>
-        </div>
-
-        <div class="row">
-          <span>LED:</span>
-          <div class="led" style="background:${d.color}; box-shadow:0 0 12px ${d.color}"></div>
-        </div>
-
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-		  <button class="btn" onclick="openModal(${d.id})">Detalhes</button>
-		  <button class="btn" onclick="sendCommand(${d.id}, 'LED_ON')">Scan</button>
-		  <button class="btn" onclick="sendCommand(${d.id}, 'LED_OFF')">Connect</button>
-		  <button class="btn" onclick="sendCommand(${d.id}, 'TOGGLE')">Start</button>
-		</div>
-      `;
-      container.appendChild(el);
-    });
-  }
-
-  let current = null;
-  
-  function sendCommand(deviceId, command) {
-  if (!ws || ws.readyState !== 1) {
-    alert("WebSocket não conectado");
-    return;
-  }
-
-  const payload = {
-    id: deviceId,
-    cmd: command,
-    timestamp: Date.now()
+  ws.onopen=()=>{
+    setInterval(()=>ws.readyState===1 && ws.send("KA"),10000);
   };
 
-  ws.send(JSON.stringify(payload));
-  console.log("Enviado:", payload);
+  ws.onmessage=(e)=>{
+    if(e.data==="KA") return;
+    const data=JSON.parse(e.data);
+	
+	if (data.cmd === "device_add") {
+	  // evita duplicar
+	  if (devices.find(d => d.id === data.device.id)) return;
+
+	  devices.push({
+		id: data.device.id,
+		name: data.device.name,
+		model: data.device.model,
+		MAC: data.device.MAC,
+		temp: 0,
+		button: false,
+		battery: 0,
+		color: "#64748b",
+		scanList: [],
+		selected: "",
+		status: "idle"
+	  });
+	  render();
+	}
+
+   if (data.cmd === "device_update") {
+	  const d = devices.find(d => d.id === data.id);
+	  if (!d) return;
+	  d.parentMAC = data.parentMAC;
+	  d.temp = data.temp / 10;
+	  d.button = data.button;
+	  d.battery = data.battery;
+	  d.color = `rgb(${data.r},${data.g},${data.b})`;
+	  d.status = "running";
+
+	  render();
+	}
+	
+	if (data.cmd === "device_remove") {
+	  devices = devices.filter(d => d.id !== data.id);
+	  render();
+	}
+
+    if(data.cmd==="scan_result"){
+      const d=devices.find(x=>x.id===data.clientId);
+      if(!d) return;
+      if(JSON.stringify(d.scanList)!==JSON.stringify(data.scan)){
+        d.scanList=data.scan;
+        render();
+      }
+    }
+  };
 }
 
-  function openModal(id) {
-    current = devices.find(d => d.id === id);
-    document.getElementById("modalTitle").innerText = "Dispositivo " + id;
-	document.getElementById("modalModel").innerText = current.model;
-	document.getElementById("modalMAC").innerText = "01 02 03 04 05 06 07 08";
-	document.getElementById("modalParentMAC").innerText = "11 22 33 44 55 66 77 88";
-	document.getElementById("modalRSSI").innerText = "-25";
-    document.getElementById("modalTemp").innerText = current.temp/10;
-	document.getElementById("modalBat").innerText = current.battery/1000;
-    document.getElementById("modalBtn").innerText = current.button ? "Ligado" : "Desligado";
-    document.getElementById("colorPicker").value = current.color;
-    document.getElementById("modal").style.display = "flex";
-  }
+function setSelected(id,value){
+  const d=devices.find(x=>x.id===id);
+  if(d) d.selected=value;
+}
 
-  function closeModal() {
-    document.getElementById("modal").style.display = "none";
-  }
+function sendCommand(id,cmd){
+  const d=devices.find(x=>x.id===id);
+  if(!d||!d.selected) return alert("Selecione um dispositivo");
+  ws.send(JSON.stringify({id,cmd,dev:d.selected}));
+}
 
-  function changeColor(color) {
-    current.color = color;
-    render();
-  }
+function render(){
+  const c=document.getElementById("devices");
+  c.innerHTML="";
+  devices.forEach(d=>{
+    c.innerHTML+=`
+    <div class="card">
+      <h2>${d.name}</h2>
+      <div class="temp">${d.temp} °C</div>
 
+      <div class="row"><span>Botão</span><b>${d.button?"ON":"OFF"}</b></div>
+      <div class="row"><span>LED</span>
+        <div class="led" style="background:${d.color};box-shadow:0 0 12px ${d.color}"></div>
+      </div>
 
+      <select class="btn" onchange="setSelected(${d.id},this.value)">
+        <option value="">-- dispositivos --</option>
+        ${d.scanList.map(s=>`
+          <option value="${s.id}" ${s.id===d.selected?"selected":""}>
+            ${s.name} (${s.id})
+          </option>`).join("")}
+      </select>
 
-  render();
-  conectar();
+      <div style="display:flex;gap:6px">
+        <button class="btn" onclick="sendCommand(${d.id},'Scan')">Scan</button>
+        <button class="btn" onclick="sendCommand(${d.id},'Connect')">Connect</button>
+        <button class="btn" onclick="sendCommand(${d.id},'Start')">Start</button>
+        <button class="btn" onclick="openModal(${d.id})">Detalhes</button>
+      </div>
+    </div>`;
+  });
+}
+
+let current=null;
+function openModal(id){
+  current=devices.find(d=>d.id===id);
+  modal.style.display="flex";
+  modalTitle.innerText="Dispositivo "+id;
+  modalModel.innerText=current.model;
+  modalMAC.innerText=current.MAC;
+  modalParentMAC.innerText=current.parentMAC;
+  modalRSSI.innerText="-25";
+  modalTemp.innerText=current.temp;
+  modalBat.innerText=current.battery/1000;
+  modalBtn.innerText=current.button?"ON":"OFF";
+  colorPicker.value=current.color;
+}
+function closeModal(){modal.style.display="none";}
+function changeColor(c){current.color=c;render();}
+
+render();
+conectar();
 </script>
 
 </body>

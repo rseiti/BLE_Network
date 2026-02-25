@@ -43,6 +43,7 @@
 #include "osal/osal_freertos_extend.h"
 #include "app_ble.h"
 #include "app_ble_handler.h"
+#include "../app_led.h"
 
 
 
@@ -50,6 +51,7 @@
 #include "app_trspc_handler.h"
 #include "stdio.h"
 
+extern SENSOR_DATA local_sensor;
 
 
 
@@ -200,7 +202,14 @@ void APP_DdEvtHandler(BLE_DD_Event_T *p_event)
 
 static void APP_BleConfigBasic(void)
 {
-    
+    BLE_GAP_Addr_T devAddr;
+    BLE_GAP_GetDeviceAddr(&devAddr);
+    local_sensor.MAC[0] = devAddr.addr[0];
+    local_sensor.MAC[1] = devAddr.addr[1];
+    local_sensor.MAC[2] = devAddr.addr[2];
+    local_sensor.MAC[3] = devAddr.addr[3];
+    local_sensor.MAC[4] = devAddr.addr[4];
+    local_sensor.MAC[5] = devAddr.addr[5];
 
 
 }

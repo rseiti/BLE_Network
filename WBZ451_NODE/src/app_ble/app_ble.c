@@ -197,7 +197,11 @@ static void APP_BleConfigBasic(void)
     int8_t selectedTxPower;
     BLE_GAP_ExtAdvParams_T advParams;
     uint8_t advData[]={0x02, 0x01, 0x05, 0x0D, 0x09, 'B', 'L', 'E', '_', 'R', 'S', 'Y', '-', '1', '2', '3','4'};
-    
+    BLE_GAP_Addr_T devAddr;
+    BLE_GAP_GetDeviceAddr(&devAddr);
+    local_data.MAC[0] = devAddr.addr[0];
+    local_data.MAC[1] = devAddr.addr[1];
+    sprintf (&local_data.name,"BLE_RSY-%02X%02X",local_data.MAC[1],local_data.MAC[0]);
     for (int i = 0; i<12;i++)
         advData[5+i] = local_data.name[i]; 
     

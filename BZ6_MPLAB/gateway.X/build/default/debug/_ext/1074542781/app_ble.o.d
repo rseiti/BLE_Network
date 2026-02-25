@@ -151,6 +151,7 @@ build/default/debug/_ext/1074542781/app_ble.o: ../src/app_ble/app_ble.c \
  ../src/app_ble/app_ble_handler.h \
  ../src/config/default/ble/lib/include/ble_dtm.h \
  ../src/config/default/ble/middleware_ble/ble_dm/ble_dm.h \
+ ../src/app_led.h ../src/app_ble/../app_led.h \
  ../src/app_ble/app_trspc_handler.h \
  ../src/config/default/ble/profile_ble/ble_trspc/ble_trspc.h
 ../src/app.h:
@@ -307,5 +308,7 @@ build/default/debug/_ext/1074542781/app_ble.o: ../src/app_ble/app_ble.c \
 ../src/app_ble/app_ble_handler.h:
 ../src/config/default/ble/lib/include/ble_dtm.h:
 ../src/config/default/ble/middleware_ble/ble_dm/ble_dm.h:
+../src/app_led.h:
+../src/app_ble/../app_led.h:
 ../src/app_ble/app_trspc_handler.h:
 ../src/config/default/ble/profile_ble/ble_trspc/ble_trspc.h:

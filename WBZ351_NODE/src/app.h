@@ -271,7 +271,7 @@ void APP_Initialize ( void );
 void APP_Tasks( void );
 
 void APP_Ble_Send_Sensor_data (void);
-
+void APP_Ble_Start_Scan(void);
 //DOM-IGNORE-BEGIN
 #ifdef __cplusplus
 }

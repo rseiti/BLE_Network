@@ -70,10 +70,10 @@ typedef enum
 typedef struct
 {
     uint8_t nwk_id;
-    uint8_t MAC[8];
-    char    name[10];
-    char    model[10];
-    uint8_t parent_MAC[8];
+    uint8_t MAC[6];
+    char    name[12];
+    char    model[12];
+    uint8_t parent_MAC[6];
     uint8_t num_hops;
     int8_t  rssi;
     uint16_t battery;

@@ -410,7 +410,6 @@
           <itemPath>../src/config/default/user.h</itemPath>
           <itemPath>../src/config/default/system_definitions.h</itemPath>
           <itemPath>../src/config/default/config.h</itemPath>
-          <itemPath>../src/config/default/system/wss/app_wss.h</itemPath>
           <itemPath>../src/config/default/framework_defs.h</itemPath>
         </logicalFolder>
       </logicalFolder>
@@ -739,6 +738,7 @@
       <itemPath>../src/app_idle_task.h</itemPath>
       <itemPath>../src/app.h</itemPath>
       <itemPath>../src/app_command.h</itemPath>
+      <itemPath>../src/config/default/system/wss/app_wss.h</itemPath>
     </logicalFolder>
     <logicalFolder name="ExternalFiles"
                    displayName="Important Files"
@@ -959,7 +959,6 @@
           <itemPath>../src/config/default/libc_syscalls.c</itemPath>
           <itemPath>../src/config/default/tasks.c</itemPath>
           <itemPath>../src/config/default/freertos_hooks.c</itemPath>
-          <itemPath>../src/config/default/system/wss/src/app_wss.c</itemPath>
         </logicalFolder>
       </logicalFolder>
       <logicalFolder name="FreeRTOS" displayName="FreeRTOS" projectFiles="true">
@@ -1101,6 +1100,7 @@
       <itemPath>../src/app.c</itemPath>
       <itemPath>../src/app_user_edits.c</itemPath>
       <itemPath>../src/app_command.c</itemPath>
+      <itemPath>../src/config/default/system/wss/src/app_wss.c</itemPath>
     </logicalFolder>
   </logicalFolder>
   <sourceRootList>
@@ -1120,10 +1120,46 @@
         <platform>3</platform>
       </toolsSet>
       <packs>
-        <pack name="PIC32CX-BZ6_DFP" vendor="Microchip" version="1.3.38"/>
         <pack name="CMSIS" vendor="ARM" version="6.2.0"/>
+        <pack name="PIC32CX-BZ6_DFP" vendor="Microchip" version="1.3.38"/>
       </packs>
       <ScriptingSettings>
+        <ScriptingSetting key="configuration.header.zota_manufacture_code"
+                          value="0xFFFF"/>
+        <ScriptingSetting key="configuration.header.zota_image_type" value="0xFFFF"/>
+        <ScriptingSetting key="configuration.header.zota_security_credential_version_check"
+                          value="False"/>
+        <ScriptingSetting key="configuration.header.flash_type" value="eflash"/>
+        <ScriptingSetting key="configuration.header.auth" value="None"/>
+        <ScriptingSetting key="configuration.header.bota_flash_img_id"
+                          value="0x9E000000"/>
+        <ScriptingSetting key="configuration.header.iv"
+                          value="0x00000000000000000000000000000000"/>
+        <ScriptingSetting key="configuration.header.outputEncryption" value="Encrypted"/>
+        <ScriptingSetting key="configuration.header.zota_file_version"
+                          value="0x00000000"/>
+        <ScriptingSetting key="configuration.header.ss_role"
+                          value="securesign-test1-dev"/>
+        <ScriptingSetting key="configuration.header.zota_zigbee_stack_version"
+                          value="0x0002"/>
+        <ScriptingSetting key="configuration.header.outputfiletypes"
+                          value="BLE OTA File"/>
+        <ScriptingSetting key="configuration.header.outputfilename"
+                          value="OTAPackage.bin"/>
+        <ScriptingSetting key="configuration.header.zota_upgrade_file_destination_check"
+                          value="False"/>
+        <ScriptingSetting key="configuration.header.ss_key_name" value="test1ecdsap256"/>
+        <ScriptingSetting key="configuration.header.key_file" value=""/>
+        <ScriptingSetting key="configuration.header.ecdsa_mthd" value="Local Key"/>
+        <ScriptingSetting key="configuration.header.aes_key"
+                          value="0xAABBCCDDEEFF00112233445566778899"/>
+        <ScriptingSetting key="configuration.header.ss_key_version" value="0"/>
+        <ScriptingSetting key="configuration.header.zota_header_string" value="MCHP"/>
+        <ScriptingSetting key="configuration.header.OTAPath" value="Internal Flash DFU"/>
+        <ScriptingSetting key="configuration.header.zota_hardware_version_check"
+                          value="False"/>
+        <ScriptingSetting key="configuration.header.fw_rev" value="1.0"/>
+        <ScriptingSetting key="configuration.header.sequence" value="0xFFFFFFFD"/>
       </ScriptingSettings>
       <compileType>
         <linkerTool>
@@ -1253,7 +1289,7 @@
         <property key="generate-16-bit-code" value="false"/>
         <property key="generate-cross-reference-file" value="false"/>
         <property key="generate-micro-compressed-code" value="false"/>
-        <property key="heap-size" value="250000"/>
+        <property key="heap-size" value="200000"/>
         <property key="input-libraries" value=""/>
         <property key="kseg-length" value=""/>
         <property key="kseg-origin" value=""/>

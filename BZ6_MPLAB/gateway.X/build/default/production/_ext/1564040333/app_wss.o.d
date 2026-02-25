@@ -248,7 +248,23 @@ build/default/production/_ext/1564040333/app_wss.o: \
  ../src/third_party/wolfssl/wolfssl/wolfcrypt/port/pic32/crypt_wolfcryptcb.h \
  ../src/config/default/system/console/sys_console.h \
  ../src/config/default/system/console/src/sys_console_uart_definitions.h \
- ../src/app_led.h
+ ../src/app_led.h ../src/app.h \
+ ../src/config/default/osal/osal_freertos_extend.h \
+ ../src/config/default/ble/lib/include/ble_gap.h \
+ ../src/config/default/ble/lib/include/gap_defs.h \
+ ../src/app_ble/app_ble_handler.h \
+ ../src/config/default/ble/lib/include/gap_defs.h \
+ ../src/config/default/ble/lib/include/ble_l2cap.h \
+ ../src/config/default/ble/lib/include/ble_smp.h \
+ ../src/config/default/ble/lib/include/ble_gap.h \
+ ../src/config/default/ble/lib/include/gatt.h \
+ ../src/config/default/ble/lib/include/att_uuid.h \
+ ../src/config/default/ble/lib/include/ble_dtm.h \
+ ../src/config/default/ble/middleware_ble/ble_dm/ble_dm.h \
+ ../src/config/default/ble/lib/include/mba_error_defs.h \
+ ../src/config/default/ble/lib/include/stack_mgr.h \
+ ../src/config/default/ble/middleware_ble/ble_gcm/ble_dd.h \
+ ../src/config/default/ble/lib/include/att_uuid.h
 ../src/config/default/definitions.h:
 ../src/config/default/crypto/crypto.h:
 ../src/config/default/driver/memory/drv_memory.h:
@@ -503,3 +519,20 @@ build/default/production/_ext/1564040333/app_wss.o: \
 ../src/config/default/system/console/sys_console.h:
 ../src/config/default/system/console/src/sys_console_uart_definitions.h:
 ../src/app_led.h:
+../src/app.h:
+../src/config/default/osal/osal_freertos_extend.h:
+../src/config/default/ble/lib/include/ble_gap.h:
+../src/config/default/ble/lib/include/gap_defs.h:
+../src/app_ble/app_ble_handler.h:
+../src/config/default/ble/lib/include/gap_defs.h:
+../src/config/default/ble/lib/include/ble_l2cap.h:
+../src/config/default/ble/lib/include/ble_smp.h:
+../src/config/default/ble/lib/include/ble_gap.h:
+../src/config/default/ble/lib/include/gatt.h:
+../src/config/default/ble/lib/include/att_uuid.h:
+../src/config/default/ble/lib/include/ble_dtm.h:
+../src/config/default/ble/middleware_ble/ble_dm/ble_dm.h:
+../src/config/default/ble/lib/include/mba_error_defs.h:
+../src/config/default/ble/lib/include/stack_mgr.h:
+../src/config/default/ble/middleware_ble/ble_gcm/ble_dd.h:
+../src/config/default/ble/lib/include/att_uuid.h:

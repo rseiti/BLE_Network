@@ -337,14 +337,14 @@ void APP_Initialize ( void )
 //    local_data.MAC[4] = (uint8_t) (0x000000FF & (uid[1]>>8));
 //    local_data.MAC[5] = (uint8_t) (0x000000FF & (uid[0]>>16));
 
-     local_data.MAC[0] = 0x22; 
-     local_data.MAC[1] = 0x44; 
+//     local_data.MAC[0] = 0x22; 
+//     local_data.MAC[1] = 0x44; 
 //    devAddr.addrType = BLE_GAP_ADDR_TYPE_PUBLIC;
 //    for (int i=0;i<6;i++)
 //        devAddr.addr[i] = local_data.MAC[i];
 //    BLE_GAP_SetDeviceAddr(&devAddr);
    
-    sprintf (&local_data.name,"BLE_RSY-%02X%02X",local_data.MAC[0],local_data.MAC[1]);
+//    sprintf (&local_data.name,"BLE_RSY-%02X%02X",local_data.MAC[0],local_data.MAC[1]);
     SYS_CONSOLE_PRINT ("Device Name: %s\n\r",local_data.name);
     sprintf (&local_data.model,"WBZ351");
     sprintf (&local_data.parent_MAC,"222222");
@@ -360,6 +360,8 @@ void APP_Initialize ( void )
     local_data.ext_sensor = 0xff;
     local_data.counter = 0;
 }
+
+
 
 
 /******************************************************************************
@@ -390,6 +392,11 @@ void APP_Tasks ( void )
 
             SYS_CONSOLE_PRINT("\f BLE_NODE Init \n\r");
             APP_BleStackInit();
+            
+            
+            SYS_CONSOLE_PRINT ("Device Name: %s\n\r",local_data.name);
+            BLE_GAP_SetDeviceName(12,local_data.name);
+            
             // Scanning Enabled
             //APP_Ble_Start_Scan();
 

@@ -148,11 +148,11 @@ build/default/debug/_ext/1074542781/app_ble_handler.o: \
  ../src/config/default/ble/lib/include/mba_error_defs.h \
  ../src/config/default/ble/lib/include/stack_mgr.h \
  ../src/config/default/ble/middleware_ble/ble_gcm/ble_dd.h \
- ../src/config/default/ble/lib/include/att_uuid.h \
+ ../src/config/default/ble/lib/include/att_uuid.h ../src/app_led.h \
+ ../src/config/default/configuration.h ../src/config/default/user.h \
  ../src/config/default/peripheral/sercom/usart/plib_sercom0_usart.h \
  ../src/config/default/peripheral/sercom/usart/plib_sercom_usart_common.h \
  ../src/config/default/system/console/sys_console.h \
- ../src/config/default/configuration.h ../src/config/default/user.h \
  ../src/config/default/system/system.h \
  ../src/config/default/system/system_common.h \
  ../src/config/default/system/system_module.h \
@@ -265,7 +265,7 @@ build/default/debug/_ext/1074542781/app_ble_handler.o: \
  ../src/third_party/wolfssl/wolfssl/wolfcrypt/port/pic32/crypt_wolfcryptcb.h \
  ../src/config/default/system/console/sys_console.h \
  ../src/config/default/system/console/src/sys_console_uart_definitions.h \
- ../src/app_led.h ../src/app.h
+ ../src/app.h ../src/config/default/system/wss/app_wss.h
 ../src/config/default/osal/osal_freertos_extend.h:
 ../src/config/default/osal/osal_freertos.h:
 ../src/third_party/rtos/FreeRTOS/Source/include/FreeRTOS.h:
@@ -416,11 +416,12 @@ build/default/debug/_ext/1074542781/app_ble_handler.o: \
 ../src/config/default/ble/lib/include/stack_mgr.h:
 ../src/config/default/ble/middleware_ble/ble_gcm/ble_dd.h:
 ../src/config/default/ble/lib/include/att_uuid.h:
+../src/app_led.h:
+../src/config/default/configuration.h:
+../src/config/default/user.h:
 ../src/config/default/peripheral/sercom/usart/plib_sercom0_usart.h:
 ../src/config/default/peripheral/sercom/usart/plib_sercom_usart_common.h:
 ../src/config/default/system/console/sys_console.h:
-../src/config/default/configuration.h:
-../src/config/default/user.h:
 ../src/config/default/system/system.h:
 ../src/config/default/system/system_common.h:
 ../src/config/default/system/system_module.h:
@@ -536,5 +537,5 @@ build/default/debug/_ext/1074542781/app_ble_handler.o: \
 ../src/third_party/wolfssl/wolfssl/wolfcrypt/port/pic32/crypt_wolfcryptcb.h:
 ../src/config/default/system/console/sys_console.h:
 ../src/config/default/system/console/src/sys_console_uart_definitions.h:
-../src/app_led.h:
 ../src/app.h:
+../src/config/default/system/wss/app_wss.h:

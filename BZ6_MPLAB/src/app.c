@@ -69,8 +69,8 @@
 // *****************************************************************************
 // *****************************************************************************
 extern CONNECTION_DATA_DEF scan_data[MAX_PERIPHERAL_DEVICES];
-extern uint8_t scan_completed;
-extern uint8_t scan_index;
+extern uint32_t scan_completed;
+extern uint32_t scan_index;
 
 
 
@@ -96,6 +96,8 @@ uint8_t link_index = 0;// link index
 uint8_t uart_data;
 #define STANDARD_MESSAGE "Standard Message from Host\n\r"
 char send_msg[30];
+uint32_t remote_scan;
+uint32_t connected_index;
 // *****************************************************************************
 // *****************************************************************************
 // Section: Application Callback Functions
@@ -134,7 +136,8 @@ void APP_Initialize ( void )
 {
     /* Place the App state machine in its initial state. */
     appData.state = APP_STATE_INIT;
-
+    remote_scan = 0;
+    connected_index = 0;
 
     appData.appQueue = xQueueCreate( 64, sizeof(APP_Msg_T) );
     /* TODO: Initialize your application's state machine and other
@@ -200,6 +203,7 @@ void APP_Ble_Connect_device (uint8_t index)
 
 void APP_Ble_Start_Scan(void)
 {
+  
     BLE_GAP_ExtScanningEnable_T extScan;
     extScan.duration = 0x3E8;  // 0x3E8 20 sec   | 0x2710 - 100 sec scan without connection
     extScan.enable =  true;
@@ -207,6 +211,7 @@ void APP_Ble_Start_Scan(void)
     extScan.period = 0x0000;
     BLE_GAP_SetExtScanningEnable(BLE_GAP_SCAN_MODE_OBSERVER, &extScan );
     // Output the status string to UART
+    remote_scan = 1;
     SYS_CONSOLE_PRINT("\r\n\r\n--Scanning 100 seconds\r\n");
 }
 
@@ -215,13 +220,13 @@ void APP_Ble_Scan_List (void)
     if (scan_completed)
     {
          SYS_CONSOLE_PRINT("Scanning List\r\n");
-         SYS_CONSOLE_PRINT(" Index     MAC      RSSI   Name\n\r");
+         SYS_CONSOLE_PRINT(" Index     MAC      RSSI   Name   HDL\n\r");
          for (int i = 0 ; i<scan_index;i++)
          {
              SYS_CONSOLE_PRINT(" %2d   %02X%02X%02X%02X%02X%02X   %d  ",i, scan_data[i].MAC.addr[5], scan_data[i].MAC.addr[4],   \
                                                                              scan_data[i].MAC.addr[3], scan_data[i].MAC.addr[2],   \
-                                                                             scan_data[i].MAC.addr[1], scan_data[i].MAC.addr[0], scan_data[i].rssi );  
-             SYS_CONSOLE_PRINT("%s\n\r",scan_data[i].dev_name);
+                                                                             scan_data[i].MAC.addr[1], scan_data[i].MAC.addr[0], scan_data[i].rssi);  
+             SYS_CONSOLE_PRINT("%s  %04X\n\r",scan_data[i].dev_name, scan_data[i].conn_hdl );
          }
     }
     else

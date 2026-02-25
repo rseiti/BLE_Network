@@ -140,7 +140,7 @@ extern "C" {
 
 
 /*** WSS Configuration ***/
-#define SYS_WSS_RTOS_STACK_SIZE     4096
+#define SYS_WSS_RTOS_STACK_SIZE     4096*2
 #define SYS_WSS_RTOS_TASK_PRIORITY  1
 #define SYS_WSS_RTOS_TASK_DELAY     1
 #define SYS_WSS_PORT                        8000
@@ -149,7 +149,7 @@ extern "C" {
 #define SYS_WSS_HOST_NAME                   "ws://192.168.5.205:8000"
 #define SYS_WSS_INTF                        SYS_WSS_ETHERNET
 #define SYS_WSS_ENABLE_TLS   			    false
-#define SYS_WSS_ENABLE_DEBUG   			    0
+#define SYS_WSS_ENABLE_DEBUG   			   0
 #define SYS_WSS_MAX_RX_BUFFER               1400
 #define SYS_WSS_MAX_NUM_CLIENTS             3
 #define SYS_WSS_START_AT_BOOT   			1
