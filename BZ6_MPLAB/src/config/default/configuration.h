@@ -140,7 +140,7 @@ extern "C" {
 
 
 /*** WSS Configuration ***/
-#define SYS_WSS_RTOS_STACK_SIZE     4096*2
+#define SYS_WSS_RTOS_STACK_SIZE     4096
 #define SYS_WSS_RTOS_TASK_PRIORITY  1
 #define SYS_WSS_RTOS_TASK_DELAY     1
 #define SYS_WSS_PORT                        8000
@@ -549,7 +549,7 @@ extern "C" {
 #define TCPIP_ETH_TX_PRIO_COUNT                1
 #define TCPIP_ETH_RX_PRIO_COUNT                1
 #define DRV_ETH_NUMBER_OF_QUEUES               1
-#define DRV_ETH_RMII_MODE                      0
+#define DRV_ETH_RMII_MODE                      1
 
 
 #define DRV_GMAC_MULTI_CLIENT        			false

@@ -11179,7 +11179,7 @@
     &lt;/ComponentGraph&gt;
     &lt;ComponentGraph dnOrder=&quot;10&quot; id=&quot;__ROOTVIEW&quot;&gt;
       &lt;ElementPositions dnOrder=&quot;0&quot;&gt;
-        &lt;ElementPosition dnOrder=&quot;0&quot; id=&quot;BLE_STACK_LIB&quot; x=&quot;1197&quot; y=&quot;244&quot;/&gt;
+        &lt;ElementPosition dnOrder=&quot;0&quot; id=&quot;BLE_STACK_LIB&quot; x=&quot;1198&quot; y=&quot;244&quot;/&gt;
         &lt;ElementPosition dnOrder=&quot;1&quot; id=&quot;BSP_PIC32WM_BZ6_Curiosity&quot; x=&quot;602&quot; y=&quot;20&quot;/&gt;
         &lt;ElementPosition dnOrder=&quot;2&quot; id=&quot;FreeRTOS&quot; x=&quot;806&quot; y=&quot;20&quot;/&gt;
         &lt;ElementPosition dnOrder=&quot;3&quot; id=&quot;Group0&quot; x=&quot;1130&quot; y=&quot;60&quot;/&gt;
@@ -25729,12 +25729,20 @@
          <hash>061ef6b4bd78ad1452d03e5309b2109c2de301b22dd080a3506399efb41cd608</hash>
       </entry>
       <entry>
+         <file>..\src\app2_ble.c</file>
+         <hash>2c73df29539d0d79ff78157fe40cd9408d076b6701ab69bd3057c7de06fbeea2</hash>
+      </entry>
+      <entry>
+         <file>..\src\app2_ble.h</file>
+         <hash>19a4cdbd12c31bd34d7bdef09f47483f7e6ba7561b8ff49548997d226421980e</hash>
+      </entry>
+      <entry>
          <file>..\src\app_ble\app_ble.c</file>
-         <hash>1374afd3804859804ab18df5232da86b2edc8b1f509941f76d17aa8a3bd1f97a</hash>
+         <hash>fe44d10016b73b9bbf0285779152b355274672b1d33d433a0691adc9f1019857</hash>
       </entry>
       <entry>
          <file>..\src\app_ble\app_ble.h</file>
-         <hash>6018380d60f710f6a8ac60274ec577f776e2beb7321977bcf0f0864a9ac48f69</hash>
+         <hash>340056a363311c87ca1029e951c0faccc2d36bdf37c3eeb57013b17b83011ec8</hash>
       </entry>
       <entry>
          <file>..\src\app_ble\app_ble_dsadv.h</file>
@@ -25742,11 +25750,11 @@
       </entry>
       <entry>
          <file>..\src\app_ble\app_ble_handler.c</file>
-         <hash>9fc487748ff5bba1d906512ee445210fb457d43c1eb612bf22d1a577bf20472e</hash>
+         <hash>92705f0e2f8e29a2d2ae98da0009bcc7d7a2e79747a7e2b99bfde25c517de272</hash>
       </entry>
       <entry>
          <file>..\src\app_ble\app_ble_handler.h</file>
-         <hash>dab67f64a7a16a2e45faa00511c736af524732f56ba2c9d57bfa557770da38ee</hash>
+         <hash>eca526d3f44fd923c15820a61efea839f79f3fb56178ff554be67f8756cbdb8b</hash>
       </entry>
       <entry>
          <file>..\src\app_ble\app_ble_utility.c</file>
@@ -25755,14 +25763,6 @@
       <entry>
          <file>..\src\app_ble\app_ble_utility.h</file>
          <hash>59085b44f2e9409b339c7ed128e41f81024ead2123fa5c49d3b261cb65b294fd</hash>
-      </entry>
-      <entry>
-         <file>..\src\app_ble\app_trspc_handler.c</file>
-         <hash>4852df610e91453b7a011ecadd4c84e22352a5283bf21980f1e526d630e2232a</hash>
-      </entry>
-      <entry>
-         <file>..\src\app_ble\app_trspc_handler.h</file>
-         <hash>709eb32a48d791756e68b23e420e8bfc3f0906b56d8188afdb8877998ec7b743</hash>
       </entry>
       <entry>
          <file>..\src\app_eth.c</file>
@@ -25794,7 +25794,7 @@
       </entry>
       <entry>
          <file>..\src\config\default\FreeRTOSConfig.h</file>
-         <hash>03c77768317cb5dd5e348444927a47cb2031e3d65450dbd8f7d8f75510833ff9</hash>
+         <hash>657966143de72ec8979ab71a36e469a9fe4e9605b01c941e3aac224fc6a571d2</hash>
       </entry>
       <entry>
          <file>..\src\config\default\PIC32WM_BZ6204.ld</file>
@@ -25897,14 +25897,6 @@
          <hash>fb736ca1f1695690febb8dd151827eefe76b0334c01a46b0ff4c0fdab270b2c9</hash>
       </entry>
       <entry>
-         <file>..\src\config\default\ble\middleware_ble\ble_gcm\ble_dd.c</file>
-         <hash>e2b706f8522e6d168049cd98b22196ee0a494e686deec727a35006feb63ac354</hash>
-      </entry>
-      <entry>
-         <file>..\src\config\default\ble\middleware_ble\ble_gcm\ble_dd.h</file>
-         <hash>59ddb73df64e03373dd255ff313bfa2d3a6954411e244cc2618340f995585e65</hash>
-      </entry>
-      <entry>
          <file>..\src\config\default\ble\middleware_ble\ble_util\byte_stream.h</file>
          <hash>69caef4bba78b4be073931cff9c30e862b6fecff478efc5187da41837e3958be</hash>
       </entry>
@@ -25919,14 +25911,6 @@
       <entry>
          <file>..\src\config\default\ble\middleware_ble\ble_util\mw_assert.h</file>
          <hash>9218f4adfa96de97036b53d908c5af137d4a7471bede6a4e43241ff46e4ba0dc</hash>
-      </entry>
-      <entry>
-         <file>..\src\config\default\ble\profile_ble\ble_trspc\ble_trspc.c</file>
-         <hash>31a4911cbee3b027e25eb780a21a3a7ef2f54a4e90f2d0c0ac21cac971a8c2c6</hash>
-      </entry>
-      <entry>
-         <file>..\src\config\default\ble\profile_ble\ble_trspc\ble_trspc.h</file>
-         <hash>a5297ce29af42c7059d63bc0a2bb2f870341fb44d93cb5bb27b08744ae7c2ab7</hash>
       </entry>
       <entry>
          <file>..\src\config\default\ble\service_ble\ble_trs\ble_trs.c</file>
@@ -25950,7 +25934,7 @@
       </entry>
       <entry>
          <file>..\src\config\default\configuration.h</file>
-         <hash>fa40e89ea0ea41dac6ceb94c3525e4544b3edcdf79a3c94b4ce3a6593fd0502e</hash>
+         <hash>941f29ffd121d0a9849106ede7ce868a852179961d9aa453f03c2b1b5b5af292</hash>
       </entry>
       <entry>
          <file>..\src\config\default\crypto\crypto.h</file>
@@ -25962,7 +25946,7 @@
       </entry>
       <entry>
          <file>..\src\config\default\definitions.h</file>
-         <hash>e2a8a5e3c65177dd3fd4afb293592c19278a265986052b9d60c86c06cde6aa72</hash>
+         <hash>7536911dd9d2325c40adca6944e3b77f6a42c70f67fba17c8af1b4b4f73f567d</hash>
       </entry>
       <entry>
          <file>..\src\config\default\device.h</file>
@@ -26274,7 +26258,7 @@
       </entry>
       <entry>
          <file>..\src\config\default\initialization.c</file>
-         <hash>6a92c15d1b0854660980a6e990a658c3fce722509bde4a71616f01fe542f155e</hash>
+         <hash>8f2c2ecfeb40691897e972ffdb854dcb3983062a6e11c205add7948c023f12b2</hash>
       </entry>
       <entry>
          <file>..\src\config\default\interrupts.c</file>
@@ -26966,7 +26950,7 @@
       </entry>
       <entry>
          <file>..\src\config\default\peripheral\rtc\plib_rtc_timer.c</file>
-         <hash>e3d0a592a17b6286a4088d7350e98b205849db30762cde57926d819beef87a3c</hash>
+         <hash>86cf64c8303b05d89c5cb9372473bda6305cf0692031c6056f91baf1b9c8102d</hash>
       </entry>
       <entry>
          <file>..\src\config\default\peripheral\sercom\usart\plib_sercom0_usart.c</file>
@@ -27002,7 +26986,7 @@
       </entry>
       <entry>
          <file>..\src\config\default\sys_tasks.h</file>
-         <hash>68ef1957095df0a048f63337ac7ea18f0d0bb4c56ced46967ad5ea0eb39af1a8</hash>
+         <hash>1512033b147b90b7ebb54b05fc136bbb050140957a7d6f7ec63112813a646cd3</hash>
       </entry>
       <entry>
          <file>..\src\config\default\system\appdebug\src\sys_appdebug.c</file>
@@ -27206,7 +27190,7 @@
       </entry>
       <entry>
          <file>..\src\config\default\tasks.c</file>
-         <hash>db03374aa96c118a790b0227e17c4962efb2b3fd17c27757d2e2459b75a873e0</hash>
+         <hash>744edbbdcfd2926c2e618174a68f86887b7a6bc46341fea1084b8bcf1f249e8a</hash>
       </entry>
       <entry>
          <file>..\src\config\default\toolchain_specifics.h</file>

@@ -131,6 +131,7 @@ void APP_ETH_Tasks ( void )
         /* Application's initial state. */
         case APP_ETH_PRE_INIT:
             SYS_CONSOLE_PRINT("[ETH] App Init \n\r");
+    
             app_ethData.state = APP_ETH_MOUNT_DISK;
             break;
         

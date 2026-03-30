@@ -63,6 +63,9 @@ extern TaskHandle_t xAPP_LED_Tasks;
 /* Declaration of  APP_ETH_Tasks task handle */
 extern TaskHandle_t xAPP_ETH_Tasks;
 
+/* Declaration of  APP2_BLE_Tasks task handle */
+extern TaskHandle_t xAPP2_BLE_Tasks;
+
 
 /* Declaration of SYS_COMMAND task handle */
 extern TaskHandle_t xSYS_CMD_Tasks;

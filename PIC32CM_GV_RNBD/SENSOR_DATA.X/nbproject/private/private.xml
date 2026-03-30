@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project-private xmlns="http://www.netbeans.org/ns/project-private/1">
+    <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
+    <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
+        <group>
+            <file>file:/C:/Microchip/BLE_Network/PIC32CM_GV_RNBD/src/config/default/system/system_common.h</file>
+            <file>file:/C:/Microchip/BLE_Network/PIC32CM_GV_RNBD/src/app_rnbd.c</file>
+            <file>file:/C:/Microchip/BLE_Network/PIC32CM_GV_RNBD/src/app_local.c</file>
+            <file>file:/C:/Microchip/BLE_Network/PIC32CM_GV_RNBD/src/config/default/peripheral/sercom/usart/plib_sercom0_usart.c</file>
+            <file>file:/C:/Microchip/BLE_Network/PIC32CM_GV_RNBD/src/app_rnbd.h</file>
+        </group>
+    </open-files>
+</project-private>

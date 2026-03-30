@@ -34,5 +34,5 @@ MP_CPPC_DIR="C:\Program Files\Microchip\xc32\v5.00\bin"
 MP_AS_DIR="C:\Program Files\Microchip\xc32\v5.00\bin"
 MP_LD_DIR="C:\Program Files\Microchip\xc32\v5.00\bin"
 MP_AR_DIR="C:\Program Files\Microchip\xc32\v5.00\bin"
-DFP_DIR=C:/Users/X45079/.mchp_packs/Microchip/PIC32CX-BZ3_DFP/1.3.216
 CMSIS_DIR=C:/Users/X45079/.mchp_packs/ARM/CMSIS/6.2.0
+DFP_DIR=C:/Users/X45079/.mchp_packs/Microchip/PIC32CX-BZ3_DFP/1.3.216

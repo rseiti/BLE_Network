@@ -520,8 +520,8 @@
         <platform>3</platform>
       </toolsSet>
       <packs>
-        <pack name="PIC32CX-BZ3_DFP" vendor="Microchip" version="1.3.216"/>
         <pack name="CMSIS" vendor="ARM" version="6.2.0"/>
+        <pack name="PIC32CX-BZ3_DFP" vendor="Microchip" version="1.3.216"/>
       </packs>
       <ScriptingSettings>
       </ScriptingSettings>

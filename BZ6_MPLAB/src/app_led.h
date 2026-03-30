@@ -88,6 +88,15 @@ typedef struct
 }SENSOR_DATA;
 
 
+typedef struct
+{
+    uint8_t nwk_id;
+    uint8_t battery_data[4];
+    uint8_t temperature_data[4];
+    uint8_t button_data[4];
+    uint8_t sensor_data[4];
+}RNBD_SENSOR_DATA;
+
 // *****************************************************************************
 /* Application Data
 

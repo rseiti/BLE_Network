@@ -52,12 +52,12 @@
 #include "driver/memory/drv_memory.h"
 #include "peripheral/rtc/plib_rtc.h"
 #include "system/time/sys_time.h"
-#include "system/appdebug/sys_appdebug.h"
 #include "system/int/sys_int.h"
 #include "system/cache/sys_cache.h"
 #include "system/reset/sys_reset.h"
 #include "osal/osal.h"
 #include "system/debug/sys_debug.h"
+#include "system/appdebug/sys_appdebug.h"
 #include "ble/lib/include/bt_sys.h"
 #include <string.h>
 #include "driver/miim/drv_miim.h"
@@ -67,11 +67,11 @@
 #include "net_pres/pres/net_pres_socketapi.h"
 #include "system/wss/sys_wss.h"
 #include "system/wss/app_wss.h"
-#include "driver/ethphy/drv_ethphy.h"
-#include "driver/ethphy/drv_extphy_ksz8061.h"
 #include "system/fs/sys_fs.h"
 #include "system/fs/sys_fs_media_manager.h"
 #include "system/fs/mpfs/mpfs.h"
+#include "driver/ethphy/drv_ethphy.h"
+#include "driver/ethphy/drv_extphy_ksz8061.h"
 #include "peripheral/tc/plib_tc0.h"
 #include "system/net/sys_net.h"
 #include "peripheral/nvm/plib_nvm.h"
@@ -108,8 +108,8 @@
 #include "system/sys_time_h2_adapter.h"
 #include "system/sys_random_h2_adapter.h"
 #include "driver/gmac/drv_gmac.h"
-#include "peripheral/sercom/usart/plib_sercom0_usart.h"
 #include "peripheral/evsys/plib_evsys.h"
+#include "peripheral/sercom/usart/plib_sercom0_usart.h"
 /*******************************************************************************
 * Copyright (C) 2022 Microchip Technology Inc. and its subsidiaries.
 *
@@ -147,6 +147,7 @@
 #include "task.h"
 #include "app_led.h"
 #include "app_eth.h"
+#include "app2_ble.h"
 
 
 

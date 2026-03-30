@@ -1,0 +1,134 @@
+
+
+; enter command mode
+dispstr #$0d#$0a#$0d#$0a'==================================='#$0d#$0a
+dispstr 'Start RNBD Remote Device Teraterm Script Configuration'#$0d#$0a
+mpause 100
+dispstr 'Enter in Command mode - Command $$$'#$0d#$0a
+send '$$$'
+dispstr #$0d #$0a 
+wait 'CMD>'
+mpause 1000
+dispstr #$0d#$0a'Command mode ON'#$0d#$0a#$0d#$0a
+
+dispstr 'Get RNBD Firmware version - Command V'#$0d#$0a
+sendln 'V'
+wait 'CMD>'
+mpause 1000
+dispstr #$0d#$0a#$0d#$0a
+
+dispstr 'Set to Factory Configuration - Command SF,1'#$0d#$0a
+sendln 'SF,1'
+wait 'Reboot after Factory Reset'
+mpause 1000
+dispstr #$0d#$0a#$0d#$0a
+
+dispstr 'Enter in Command mode - Command $$$'#$0d#$0a
+send '$$$'
+dispstr #$0d #$0a 
+wait 'CMD>'
+mpause 1000
+dispstr #$0d#$0a#$0d#$0a
+
+dispstr 'Configure Device info and UART Transparent - Command SS,C0'#$0d#$0a
+sendln 'SS,C0'
+dispstr #$0d #$0a 
+wait 'AOK'
+mpause 1000
+dispstr #$0d#$0a#$0d#$0a
+
+dispstr 'Get MAC Address - Command D'#$0d#$0a
+sendln 'D'
+dispstr #$0d #$0a 
+wait 'BTA='
+recvln
+;macaddr = inputstr
+strcopy inputstr 5 12 macaddr
+strcopy macaddr  9 4 mac_name
+mpause 1000
+dispstr 'Data: ' macaddr
+sprintf 'BLE_RSY-%s' mac_name
+strcopy  inputstr 0 12 dev_name
+dispstr 'MAC Name: ' dev_name
+dispstr #$0d#$0a#$0d#$0a
+
+dispstr 'Set name of Module - Command SN,'dev_name #$0d#$0a
+sendln 'SN,'dev_name
+wait 'AOK'
+mpause 1000
+dispstr #$0d#$0a#$0d#$0a
+
+
+dispstr 'Enable device information and transparent and UART - Command SS,C0'#$0d#$0a
+sendln 'SS,C0'
+wait 'AOK'
+mpause 1000
+dispstr #$0d#$0a#$0d#$0a
+
+dispstr 'Set Advertising Flags - Command NA,01,05'#$0d#$0a
+sendln 'NA,01,05'
+wait 'AOK'
+mpause 1000
+dispstr #$0d#$0a#$0d#$0a
+
+hexout = ''
+i = 1
+
+while i < 5
+    strcopy mac_name i 1 ch
+    str2code code ch
+    sprintf2 tmp '%02X' code
+    strconcat hexout tmp
+    i = i + 1
+endwhile
+
+dispstr 'Set Enable PIN Status Indication - Command SR,1000'#$0d#$0a
+sendln 'SR,1000'
+wait 'AOK'
+mpause 1000
+dispstr #$0d#$0a#$0d#$0a
+
+dispstr 'Set Advertising Complete Name - Command NA,09,424C455F5253592D'hexout#$0d#$0a
+sendln 'NA,09,424C455F5253592D'hexout
+wait 'AOK'
+mpause 1000
+dispstr #$0d#$0a#$0d#$0a
+
+dispstr 'Set Extended Advertising Flags - Command NAE,01,05'#$0d#$0a
+sendln 'NAE,01,05'
+wait 'AOK'
+mpause 1000
+dispstr #$0d#$0a#$0d#$0a
+
+dispstr 'Set Extended Advertising Complete Name - Command NAE,09,424C455F5253592D'hexout#$0d#$0a
+sendln 'NAE,09,424C455F5253592D'hexout
+wait 'AOK'
+mpause 1000
+dispstr #$0d#$0a#$0d#$0a
+
+dispstr 'Configure Advertising to Coded - Command A,0050,1770,01,00'#$0d#$0a
+sendln 'A,0050,1770,01,00'
+wait 'AOK'
+mpause 1000
+dispstr #$0d#$0a#$0d#$0a
+
+dispstr 'Configure Extended Advertising to Coded - Command IPE,0001,0200,07,0F,03,03'#$0d#$0a
+sendln 'IPE,0013,0200,07,0F,03,03'
+wait 'AOK'
+mpause 1000
+dispstr #$0d#$0a#$0d#$0a
+
+
+;dispstr 'Get device information - Command D'#$0d#$0a
+;sendln 'D'
+;wait 'CMD>'
+;mpause 1000
+;dispstr #$0d#$0a#$0d#$0a
+
+dispstr 'Save and reboot - Command R,1'#$0d#$0a
+sendln 'R,1'
+wait 'Rebooting'
+dispstr #$0d#$0a
+
+dispstr 'Configuration Complete'#$0d#$0a
+dispstr #$0D #$0A

@@ -636,6 +636,8 @@ DRV_ETHPHY_TMO drvksz8061Tmo =
     .aNegInitTmo = DRV_ETHPHY_KSZ8061_NEG_INIT_TMO,    
 };
 
+
+
 /*** ETH PHY Initialization Data ***/
 const DRV_ETHPHY_INIT tcpipPhyInitData_KSZ8061 =
 {    
@@ -878,6 +880,12 @@ void SYS_Initialize ( void* data )
 
 
    /* Initialize the MIIM Driver Instance 0*/
+    ETH_RST_Clear();
+    for (int i = 0; i<=0xffff;i++)
+    {
+      // for (int i = 0; i<=0xffff;i++);
+    }
+    ETH_RST_Set();
    sysObj.drvMiim_0 = DRV_MIIM_OBJECT_BASE_Default.miim_Initialize(DRV_MIIM_DRIVER_INDEX_0, (const SYS_MODULE_INIT *) &drvMiimInitData_0); 
 
 
